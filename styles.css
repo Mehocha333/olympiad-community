@@ -971,108 +971,88 @@ html[data-theme="light"] .theme-toggle:hover{border-color:#087f9f;box-shadow:0 0
 }
 
 
-/* KaTeX math typography */
-.katex{
-  color:inherit;
-  direction:ltr;
-  unicode-bidi:isolate;
-}
-.katex-display{
-  display:block;
-  max-width:100%;
-  overflow-x:auto;
-  overflow-y:hidden;
-  margin:.9rem auto;
-  padding:.2rem 0;
-  text-align:center;
-}
+/* KaTeX typesetting */
+.katex{color:inherit;direction:ltr;unicode-bidi:isolate}
+.katex-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:.9rem auto;padding:.2rem 0;text-align:center}
 
-/* Floating olympiad mathematics background */
-.math-background{
-  position:fixed;inset:0;z-index:0;overflow:hidden;
-  pointer-events:none;user-select:none;contain:strict;
-  isolation:isolate;
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.18),#000 8%,#000 91%,rgba(0,0,0,.24));
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.18),#000 8%,#000 91%,rgba(0,0,0,.24));
+/* Floating math is restricted to visual header/hero surfaces */
+.math-host{position:relative;isolation:isolate}
+.math-host>.math-field{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  border-radius:inherit;pointer-events:none;user-select:none;
+  contain:strict;isolation:isolate;
 }
-.math-layer{
-  position:absolute;inset:-2%;
-  overflow:hidden;will-change:transform;
-}
-.math-layer-far{
-  opacity:.19;
-  animation:math-parallax-far 112s ease-in-out infinite alternate;
-}
-.math-layer-mid{
-  opacity:.24;
-  animation:math-parallax-mid 78s ease-in-out infinite alternate;
-}
-.math-layer-near{
-  opacity:.29;
-  animation:math-parallax-near 54s ease-in-out infinite alternate;
-}
+.math-host>:not(.math-field){position:relative;z-index:1}
+.math-depth{position:absolute;inset:0;pointer-events:none}
+.math-depth-far{z-index:0;opacity:.53;animation:math-drift-far 110s ease-in-out infinite alternate}
+.math-depth-mid{z-index:1;opacity:.66;animation:math-drift-mid 78s ease-in-out infinite alternate}
+.math-depth-near{z-index:2;opacity:.78;animation:math-drift-near 55s ease-in-out infinite alternate}
 .math-float{
-  position:absolute;display:block;max-width:54vw;
-  color:#83ddeb;
-  white-space:nowrap;line-height:1.2;
-  text-shadow:0 0 12px rgba(77,207,244,.32);
-  transform-origin:center;
-  opacity:0;
-  animation:math-materialize var(--math-duration,6200ms) cubic-bezier(.2,.65,.25,1) both;
+  position:absolute;display:inline-flex;align-items:center;justify-content:center;
+  width:max-content;max-width:none;white-space:nowrap;line-height:1;
+  color:#9cecff;text-shadow:0 0 9px rgba(73,196,255,.24);
+  opacity:0;transform:translate3d(0,4px,0);
+  transform-origin:center center;
+  will-change:transform,opacity;
+  animation:math-life var(--math-life,1200ms) cubic-bezier(.2,.65,.25,1) both;
 }
-.math-layer-mid .math-float{color:#71d8ff;text-shadow:0 0 14px rgba(47,178,255,.34)}
-.math-layer-near .math-float{color:#d9f7ff;text-shadow:0 0 17px rgba(91,207,255,.4)}
+.math-formula{display:inline-flex;align-items:center;white-space:nowrap;font-size:20px}
+.math-formula .katex{font-size:1em;color:inherit}
+.math-depth-mid .math-float{color:#8cddff;text-shadow:0 0 10px rgba(67,177,255,.27)}
+.math-depth-near .math-float{color:#e1f8ff;text-shadow:0 0 12px rgba(89,198,255,.3)}
 .math-float.is-focus{
   color:#fff;
-  text-shadow:0 0 13px rgba(116,225,255,.72),0 0 28px rgba(54,184,255,.42);
-  animation-name:math-materialize,math-compute-flash;
-  animation-duration:var(--math-duration,6200ms),720ms;
+  text-shadow:0 0 11px rgba(133,225,255,.45),0 0 20px rgba(75,178,255,.22);
+  animation-name:math-life,math-flash;
+  animation-duration:var(--math-life,1200ms),620ms;
   animation-timing-function:cubic-bezier(.2,.65,.25,1),ease-out;
+  animation-fill-mode:both,both;
 }
-.math-float .katex{color:inherit;font-size:1em}
-.math-layer-far .math-float{filter:saturate(.82)}
-.math-layer-near .math-float{filter:saturate(1.12)}
+.math-measure{
+  position:fixed;left:-100000px;top:0;z-index:-1;
+  display:flex;flex-direction:column;align-items:flex-start;
+  width:max-content;visibility:hidden;pointer-events:none;
+  white-space:nowrap;contain:layout style paint;
+}
 .site-shell{position:relative;z-index:1}
 .audio-toggle,.theme-toggle{z-index:9999}
-@keyframes math-materialize{
-  0%{opacity:0;transform:translate3d(0,12px,0) scale(.88) rotate(var(--math-tilt,0deg))}
-  9%{opacity:.9;transform:translate3d(0,0,0) scale(1.025) rotate(var(--math-tilt,0deg))}
-  17%{opacity:.78;transform:translate3d(0,0,0) scale(1) rotate(var(--math-tilt,0deg))}
-  76%{opacity:.72;transform:translate3d(0,-2px,0) scale(1) rotate(var(--math-tilt,0deg))}
-  100%{opacity:0;transform:translate3d(var(--math-drift,12px),-14px,0) scale(.97) rotate(var(--math-tilt,0deg))}
+@keyframes math-life{
+  0%{opacity:0;transform:translate3d(0,4px,0) scale(.985)}
+  9%{opacity:.32;transform:translate3d(0,0,0) scale(1)}
+  18%{opacity:.27}
+  70%{opacity:.25;transform:translate3d(0,0,0) scale(1)}
+  100%{opacity:0;transform:translate3d(0,-6px,0) scale(.99)}
 }
-@keyframes math-compute-flash{
+@keyframes math-flash{
   0%,100%{filter:brightness(1)}
-  38%{filter:brightness(1.55)}
-  68%{filter:brightness(1)}
+  32%{filter:brightness(1.22)}
+  58%{filter:brightness(1)}
 }
-@keyframes math-parallax-far{0%{transform:translate3d(-.18%,-.1%,0)}100%{transform:translate3d(.18%,.16%,0)}}
-@keyframes math-parallax-mid{0%{transform:translate3d(.26%,.16%,0)}100%{transform:translate3d(-.26%,-.2%,0)}}
-@keyframes math-parallax-near{0%{transform:translate3d(-.34%,.2%,0)}100%{transform:translate3d(.34%,-.24%,0)}}
-html[data-theme="light"] .math-layer-far{opacity:.12}
-html[data-theme="light"] .math-layer-mid{opacity:.16}
-html[data-theme="light"] .math-layer-near{opacity:.2}
-html[data-theme="light"] .math-float{color:#177f9e;text-shadow:0 0 9px rgba(34,151,183,.2)}
-html[data-theme="light"] .math-layer-mid .math-float{color:#167cae}
-html[data-theme="light"] .math-layer-near .math-float{color:#1d668e}
-html[data-theme="light"] .math-float.is-focus{color:#075c82;text-shadow:0 0 14px rgba(45,153,194,.28)}
+@keyframes math-drift-far{0%{transform:translate3d(-.14%,-.08%,0)}100%{transform:translate3d(.14%,.12%,0)}}
+@keyframes math-drift-mid{0%{transform:translate3d(.2%,.13%,0)}100%{transform:translate3d(-.2%,-.15%,0)}}
+@keyframes math-drift-near{0%{transform:translate3d(-.28%,.16%,0)}100%{transform:translate3d(.28%,-.2%,0)}}
+html[data-theme="light"] .math-depth-far{opacity:.34}
+html[data-theme="light"] .math-depth-mid{opacity:.43}
+html[data-theme="light"] .math-depth-near{opacity:.5}
+html[data-theme="light"] .math-float{color:#197c9c;text-shadow:0 0 8px rgba(29,145,178,.18)}
+html[data-theme="light"] .math-depth-mid .math-float{color:#176f9c}
+html[data-theme="light"] .math-depth-near .math-float{color:#185d82}
+html[data-theme="light"] .math-float.is-focus{color:#075779;text-shadow:0 0 10px rgba(38,144,183,.28)}
 @media(max-width:900px){
-  .math-float{max-width:62vw}
-  .math-layer-far{opacity:.16}
-  .math-layer-mid{opacity:.21}
-  .math-layer-near{opacity:.25}
+  .math-depth-far{opacity:.46}
+  .math-depth-mid{opacity:.57}
+  .math-depth-near{opacity:.68}
 }
 @media(max-width:600px){
-  .math-float{max-width:72vw}
-  .math-layer-far{opacity:.14}
-  .math-layer-mid{opacity:.18}
-  .math-layer-near{opacity:.21}
-  .math-float .katex{font-size:.86em}
-  .katex-display{font-size:94%;margin:.7rem auto}
+  .math-depth-far{opacity:.4}
+  .math-depth-mid{opacity:.5}
+  .math-depth-near{opacity:.58}
+  .math-formula{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
-  .math-layer-far{animation:math-parallax-far 190s ease-in-out infinite alternate;opacity:.15}
-  .math-layer-mid{animation:math-parallax-mid 165s ease-in-out infinite alternate;opacity:.19}
-  .math-layer-near{animation:math-parallax-near 140s ease-in-out infinite alternate;opacity:.22}
-  .math-float.is-focus{animation-name:math-materialize}
+  .math-depth-far{animation:math-drift-far 180s ease-in-out infinite alternate;opacity:.38}
+  .math-depth-mid{animation:math-drift-mid 150s ease-in-out infinite alternate;opacity:.46}
+  .math-depth-near{animation:math-drift-near 130s ease-in-out infinite alternate;opacity:.54}
+  .math-float.is-focus{animation-duration:var(--math-life,1700ms),1100ms}
+  @keyframes math-flash{0%,100%{filter:brightness(1)}40%{filter:brightness(1.07)}}
 }

@@ -2,44 +2,48 @@
   "use strict";
 
   const katex = window.katex;
-  if (!katex || document.querySelector(".math-background")) return;
+  if (!katex || document.querySelector(".math-field")) return;
 
   const formulas = [
-    String.raw`\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt{\pi}}{2}`,
-    String.raw`\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}`,
-    String.raw`a^2+b^2=c^2`,
-    String.raw`\lim_{x\to0}\frac{\sin x}{x}=1`,
-    String.raw`\forall\varepsilon>0,\;\exists\delta>0`,
-    String.raw`\binom{n}{k}=\frac{n!}{k!(n-k)!}`,
-    String.raw`e^{i\pi}+1=0`,
-    String.raw`\gcd(a,b)=1`,
-    String.raw`\prod_{k=1}^{n}k=n!`,
-    String.raw`1+2+\cdots+n=\frac{n(n+1)}{2}`,
-    String.raw`\sum_{k=0}^{n}\binom{n}{k}=2^n`,
-    String.raw`a\equiv b\pmod m`,
-    String.raw`\angle A+\angle B+\angle C=\pi`,
-    String.raw`x^p\equiv x\pmod p`,
-    String.raw`\lim_{n\to\infty}\left(1+\frac1n\right)^n=e`,
-    String.raw`P(A\mid B)=\frac{P(A\cap B)}{P(B)}`,
-    String.raw`\forall x\in\mathbb R,\;x^2\ge0`,
-    String.raw`\sum_{d\mid n}\varphi(d)=n`,
-    String.raw`(a+b)^2=a^2+2ab+b^2`,
-    String.raw`f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}`,
-    String.raw`\triangle ABC\sim\triangle DEF`,
-    String.raw`|A\cup B|=|A|+|B|-|A\cap B|`,
-    String.raw`\sqrt{2+\sqrt{2+\sqrt{2+\cdots}}}=2`,
-    String.raw`\mathbb Z/n\mathbb Z\cong\mathbb Z_n`,
-    String.raw`\forall n\ge2,\;n=\prod_i p_i^{a_i}`,
-    String.raw`x^2+y^2+z^2\ge xy+yz+zx`,
-    String.raw`\neg(P\land Q)\equiv\neg P\lor\neg Q`,
-    String.raw`\mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cap B)`,
-    String.raw`\left|\sum_{k=1}^{n}a_k\right|\le\sum_{k=1}^{n}|a_k|`,
-    String.raw`\exists n\in\mathbb N:\;n^2>2026`,
-    String.raw`\frac{a}{b}+\frac{b}{a}\ge2\quad(a,b>0)`,
-    String.raw`\sum_{k=1}^{n}(2k-1)=n^2`,
-    String.raw`\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n}=2^n`,
-    String.raw`\lim_{x\to\infty}\frac{\ln x}{x}=0`,
-    String.raw`a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)`
+    "\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt{\\pi}}{2}",
+    "\\sum_{n=1}^{\\infty}\\frac{1}{n^2}=\\frac{\\pi^2}{6}",
+    "a^2+b^2=c^2",
+    "\\lim_{x\\to0}\\frac{\\sin x}{x}=1",
+    "\\forall\\varepsilon>0,\\;\\exists\\delta>0",
+    "\\binom{n}{k}=\\frac{n!}{k!(n-k)!}",
+    "e^{i\\pi}+1=0",
+    "\\gcd(a,b)=1",
+    "\\prod_{k=1}^{n}k=n!",
+    "1+2+\\cdots+n=\\frac{n(n+1)}{2}",
+    "\\sum_{k=0}^{n}\\binom{n}{k}=2^n",
+    "a\\equiv b\\pmod m",
+    "\\angle A+\\angle B+\\angle C=\\pi",
+    "x^p\\equiv x\\pmod p",
+    "\\lim_{n\\to\\infty}\\left(1+\\frac1n\\right)^n=e",
+    "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
+    "\\forall x\\in\\mathbb R,\\;x^2\\ge0",
+    "\\sum_{d\\mid n}\\varphi(d)=n",
+    "(a+b)^2=a^2+2ab+b^2",
+    "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}",
+    "\\triangle ABC\\sim\\triangle DEF",
+    "|A\\cup B|=|A|+|B|-|A\\cap B|",
+    "\\sqrt{2+\\sqrt{2+\\sqrt{2+\\cdots}}}=2",
+    "\\mathbb Z/n\\mathbb Z\\cong\\mathbb Z_n",
+    "\\forall n\\ge2,\\;n=\\prod_i p_i^{a_i}",
+    "x^2+y^2+z^2\\ge xy+yz+zx",
+    "\\neg(P\\land Q)\\equiv\\neg P\\lor\\neg Q",
+    "\\left|\\sum_{k=1}^{n}a_k\\right|\\le\\sum_{k=1}^{n}|a_k|",
+    "\\exists n\\in\\mathbb N:\\;n^2>2026",
+    "\\frac{a}{b}+\\frac{b}{a}\\ge2\\quad(a,b>0)",
+    "\\sum_{k=1}^{n}(2k-1)=n^2",
+    "\\binom{n}{0}+\\binom{n}{1}+\\cdots+\\binom{n}{n}=2^n",
+    "\\lim_{x\\to\\infty}\\frac{\\ln x}{x}=0",
+    "a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)",
+    "\\sum_{k=1}^{n}k^3=\\left(\\frac{n(n+1)}2\\right)^2",
+    "\\frac{1}{1-x}=\\sum_{n=0}^{\\infty}x^n,\\quad |x|<1",
+    "\\mathrm{lcm}(a,b)\\,\\gcd(a,b)=|ab|",
+    "\\mathbb P(A\\mid B)=\\frac{\\mathbb P(A\\cap B)}{\\mathbb P(B)}",
+    "\\sum_{k=1}^{n}\\frac{1}{k(k+1)}=\\frac{n}{n+1}"
   ];
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,8 +58,7 @@
       {left: "$", right: "$", display: false}
     ],
     throwOnError: false,
-    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
-    ignoredClasses: ["math-background"]
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
   };
 
   const contentRoot = document.querySelector(".site-shell") || document.body;
@@ -63,87 +66,275 @@
     window.renderMathInElement(contentRoot, renderOptions);
   }
 
-  const background = document.createElement("div");
-  background.className = "math-background";
-  background.setAttribute("aria-hidden", "true");
-  document.body.prepend(background);
-
-  const layerSpecs = [
-    {name:"far", desktop:[1350,1950], mobile:[1900,2700], calm:[2600,3500], max:5, mobileMax:2, calmMax:2, size:[13,18], initial:3, life:[6500,8000]},
-    {name:"mid", desktop:[850,1450], mobile:[1350,2050], calm:[2350,3200], max:7, mobileMax:3, calmMax:3, size:[16,23], initial:3, life:[5900,7400]},
-    {name:"near", desktop:[550,1150], mobile:[1050,1750], calm:[2100,2900], max:7, mobileMax:3, calmMax:3, size:[19,29], initial:3, life:[5300,6800]}
-  ];
-
   const random = (min, max) => min + Math.random() * (max - min);
-  let previousFormula = -1;
+  const measurementHost = document.createElement("div");
+  measurementHost.className = "math-measure";
+  document.body.appendChild(measurementHost);
 
-  function pickFormula() {
-    let index = (Math.random() * formulas.length) | 0;
-    if (index === previousFormula) index = (index + 1 + ((Math.random() * (formulas.length - 1)) | 0)) % formulas.length;
-    previousFormula = index;
-    return formulas[index];
-  }
-
-  function activeLimit(spec) {
-    if (reduced.matches) return spec.calmMax;
-    if (mobile.matches) return spec.mobileMax;
-    return spec.max;
-  }
-
-  function getInterval(spec) {
-    if (reduced.matches) return spec.calm;
-    if (mobile.matches) return spec.mobile;
-    return spec.desktop;
-  }
-
-  function spawn(layer, spec) {
-    if (layer.childElementCount >= activeLimit(spec)) return;
-
-    const item = document.createElement("div");
-    item.className = "math-float";
-    const focusChance = reduced.matches ? .07 : .16;
-    if (Math.random() < focusChance) item.classList.add("is-focus");
-
-    const maxLeft = mobile.matches ? 37 : 46;
-    const left = random(2, maxLeft);
-    const upperZone = Math.random() < .66;
-    const top = upperZone ? random(4, 53) : random(38, 88);
-    const sizeScale = mobile.matches ? .82 : 1;
-    const fontSize = random(spec.size[0], spec.size[1]) * sizeScale;
-    const duration = random(spec.life[0], spec.life[1]) * (reduced.matches ? 1.18 : 1);
-
-    item.style.left = left.toFixed(2) + "%";
-    item.style.top = top.toFixed(2) + "%";
-    item.style.fontSize = fontSize.toFixed(1) + "px";
-    item.style.setProperty("--math-duration", duration.toFixed(0) + "ms");
-    item.style.setProperty("--math-tilt", random(-5, 5).toFixed(1) + "deg");
-    item.style.setProperty("--math-drift", random(-18, 18).toFixed(1) + "px");
-    item.innerHTML = katex.renderToString(pickFormula(), {
+  const formulaPool = formulas.map((source) => {
+    const template = document.createElement("span");
+    template.className = "math-formula";
+    template.style.fontSize = "20px";
+    template.innerHTML = katex.renderToString(source, {
       throwOnError: false,
       strict: "ignore",
       output: "htmlAndMathml"
     });
-
-    layer.appendChild(item);
-    window.setTimeout(() => item.remove(), duration + 180);
-  }
-
-  function schedule(layer, spec) {
-    const range = getInterval(spec);
-    window.setTimeout(() => {
-      spawn(layer, spec);
-      schedule(layer, spec);
-    }, random(range[0], range[1]));
-  }
-
-  layerSpecs.forEach((spec, index) => {
-    const layer = document.createElement("div");
-    layer.className = "math-layer math-layer-" + spec.name;
-    background.appendChild(layer);
-
-    for (let i = 0; i < spec.initial; i++) {
-      window.setTimeout(() => spawn(layer, spec), index * 210 + i * 280);
-    }
-    schedule(layer, spec);
+    measurementHost.appendChild(template);
+    return {template, width: 0, height: 0};
   });
+
+  formulaPool.forEach((formula) => {
+    const bounds = formula.template.getBoundingClientRect();
+    formula.width = bounds.width;
+    formula.height = bounds.height;
+  });
+  measurementHost.remove();
+
+  const depthSpecs = [
+    {name: "far", min: 10, max: 14, weight: 0.24},
+    {name: "mid", min: 13, max: 18, weight: 0.39},
+    {name: "near", min: 16, max: 22, weight: 0.37}
+  ];
+
+  function getHostConfig(host) {
+    if (host.classList.contains("hero")) {
+      return {
+        desktop: [300, 850], mobile: [760, 1250], calm: [1100, 1650],
+        max: 10, mobileMax: 5, calmMax: 4, initial: 5
+      };
+    }
+    if (host.classList.contains("site-header")) {
+      return {
+        desktop: [480, 1000], mobile: [900, 1450], calm: [1300, 1850],
+        max: 3, mobileMax: 2, calmMax: 2, initial: 2
+      };
+    }
+    if (host.classList.contains("page-intro")) {
+      return {
+        desktop: [380, 950], mobile: [850, 1350], calm: [1200, 1750],
+        max: 5, mobileMax: 3, calmMax: 2, initial: 3
+      };
+    }
+    return {
+      desktop: [450, 1000], mobile: [900, 1450], calm: [1250, 1800],
+      max: 4, mobileMax: 2, calmMax: 2, initial: 2
+    };
+  }
+
+  function intervalFor(config) {
+    if (reduced.matches) return config.calm;
+    if (mobile.matches) return config.mobile;
+    return config.desktop;
+  }
+
+  function activeLimit(config) {
+    if (reduced.matches) return config.calmMax;
+    if (mobile.matches) return config.mobileMax;
+    return config.max;
+  }
+
+  function pickDepth() {
+    const roll = Math.random();
+    if (roll < depthSpecs[0].weight) return depthSpecs[0];
+    if (roll < depthSpecs[0].weight + depthSpecs[1].weight) return depthSpecs[1];
+    return depthSpecs[2];
+  }
+
+  function chooseFormula(state) {
+    let index = (Math.random() * formulaPool.length) | 0;
+    if (index === state.lastFormula) {
+      index = (index + 1 + ((Math.random() * (formulaPool.length - 1)) | 0)) % formulaPool.length;
+    }
+    state.lastFormula = index;
+    return formulaPool[index];
+  }
+
+  function overlaps(candidate, occupied, gap) {
+    return !(
+      candidate.x + candidate.width + gap <= occupied.x ||
+      occupied.x + occupied.width + gap <= candidate.x ||
+      candidate.y + candidate.height + gap <= occupied.y ||
+      occupied.y + occupied.height + gap <= candidate.y
+    );
+  }
+
+  function placementIsFree(candidate, active, gap) {
+    return active.every((entry) => !overlaps(candidate, entry, gap));
+  }
+
+  function findPlacement(state, formula, depth) {
+    const isMobile = mobile.matches;
+    const base = random(depth.min, depth.max) * (isMobile ? 0.86 : 1);
+    const maxWidth = Math.max(48, Math.min(state.width - 18, state.width * (state.host.classList.contains("hero") ? 0.62 : 0.54)));
+    const maxHeight = Math.max(24, state.height - 14);
+    let size = base;
+    const scaleLimit = Math.min(
+      maxWidth / Math.max(1, formula.width * base / 20),
+      maxHeight / Math.max(1, formula.height * base / 20)
+    );
+    size *= Math.min(1, scaleLimit);
+
+    const width = formula.width * size / 20;
+    const height = formula.height * size / 20;
+    const margin = isMobile ? 7 : 10;
+    const gap = isMobile ? 9 : 13;
+    const availableX = state.width - width - margin * 2;
+    const availableY = state.height - height - margin * 2;
+    if (availableX < 0 || availableY < 0) return null;
+
+    for (let attempt = 0; attempt < 36; attempt++) {
+      const candidate = {
+        x: margin + Math.random() * availableX,
+        y: margin + Math.random() * availableY,
+        width,
+        height
+      };
+      if (placementIsFree(candidate, state.active, gap)) {
+        candidate.size = size;
+        candidate.gap = gap;
+        return candidate;
+      }
+    }
+
+    const columns = Math.max(2, Math.min(7, Math.floor(state.width / 150)));
+    const rows = Math.max(1, Math.min(5, Math.floor(state.height / 76)));
+    const candidates = [];
+
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < columns; col++) {
+        const cellX = margin + ((col + 0.5) * availableX / columns);
+        const cellY = margin + ((row + 0.5) * availableY / rows);
+        const candidate = {
+          x: Math.max(margin, Math.min(state.width - width - margin, cellX - width / 2 + random(-8, 8))),
+          y: Math.max(margin, Math.min(state.height - height - margin, cellY - height / 2 + random(-5, 5))),
+          width,
+          height
+        };
+        if (!placementIsFree(candidate, state.active, gap)) continue;
+
+        let nearest = Infinity;
+        state.active.forEach((entry) => {
+          const dx = candidate.x + width / 2 - (entry.x + entry.width / 2);
+          const dy = candidate.y + height / 2 - (entry.y + entry.height / 2);
+          nearest = Math.min(nearest, Math.hypot(dx, dy));
+        });
+        candidate.score = nearest;
+        candidate.size = size;
+        candidate.gap = gap;
+        candidates.push(candidate);
+      }
+    }
+
+    candidates.sort((a, b) => b.score - a.score);
+    return candidates[0] || null;
+  }
+
+  function spawn(state) {
+    if (state.active.length >= activeLimit(state.config)) return;
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const formula = chooseFormula(state);
+      const depth = pickDepth();
+      const placement = findPlacement(state, formula, depth);
+      if (!placement) continue;
+
+      const node = document.createElement("span");
+      node.className = "math-float math-depth-item";
+      node.style.left = placement.x + "px";
+      node.style.top = placement.y + "px";
+      node.style.fontSize = placement.size + "px";
+      node.style.setProperty("--math-life",
+        random(reduced.matches ? 1650 : mobile.matches ? 1320 : 1060,
+               reduced.matches ? 1900 : mobile.matches ? 1580 : 1320).toFixed(0) + "ms");
+      if (Math.random() < (reduced.matches ? 0.07 : 0.15)) {
+        node.classList.add("is-focus");
+      }
+      node.appendChild(formula.template.cloneNode(true));
+
+      const layer = state.layers[depth.name];
+      layer.appendChild(node);
+
+      const entry = {
+        node,
+        x: placement.x,
+        y: placement.y,
+        width: placement.width,
+        height: placement.height
+      };
+      state.active.push(entry);
+
+      const life = parseFloat(node.style.getPropertyValue("--math-life"));
+      window.setTimeout(() => {
+        node.remove();
+        const index = state.active.indexOf(entry);
+        if (index !== -1) state.active.splice(index, 1);
+      }, life + 40);
+      return;
+    }
+  }
+
+  function schedule(state, delay) {
+    const range = intervalFor(state.config);
+    window.setTimeout(() => {
+      spawn(state);
+      schedule(state);
+    }, delay == null ? random(range[0], range[1]) : delay);
+  }
+
+  function mount(host) {
+    if (host.querySelector(":scope > .math-field")) return;
+
+    host.classList.add("math-host");
+    const field = document.createElement("div");
+    field.className = "math-field";
+    field.setAttribute("aria-hidden", "true");
+
+    const layers = {};
+    depthSpecs.forEach((depth) => {
+      const layer = document.createElement("div");
+      layer.className = "math-depth math-depth-" + depth.name;
+      field.appendChild(layer);
+      layers[depth.name] = layer;
+    });
+    host.prepend(field);
+
+    const config = getHostConfig(host);
+    const state = {
+      host,
+      field,
+      layers,
+      config,
+      active: [],
+      width: host.clientWidth,
+      height: host.clientHeight,
+      lastFormula: -1
+    };
+
+    const refreshBounds = () => {
+      const width = host.clientWidth;
+      const height = host.clientHeight;
+      if (Math.abs(width - state.width) < 2 && Math.abs(height - state.height) < 2) return;
+      state.width = width;
+      state.height = height;
+      state.active.forEach((entry) => entry.node.remove());
+      state.active.length = 0;
+    };
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(refreshBounds);
+      observer.observe(host);
+    } else {
+      window.addEventListener("resize", refreshBounds, {passive: true});
+    }
+
+    const initialCount = mobile.matches ? Math.max(1, config.initial - 2) : config.initial;
+    for (let i = 0; i < initialCount; i++) {
+      window.setTimeout(() => spawn(state), random(80, 720) + i * 125);
+    }
+    schedule(state, random(280, 850));
+  }
+
+  const hosts = document.querySelectorAll(".site-header, .hero, .page-intro, .pdf-viewer-heading");
+  hosts.forEach(mount);
 })();
