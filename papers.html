@@ -1,13 +1,202 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3ead9"><title>أوراق تدريبية — الأولمبياد الرياضي</title><link rel="stylesheet" href="styles.css"></head>
-<body><div class="wrap"><header class="site-header"><a class="brand" href="index.html" aria-label="الرئيسية">Σ</a><nav class="nav" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="lessons.html">الدروس</a><a href="papers.html" aria-current="page">أوراق تدريبية</a></nav></header>
-<main><section class="page-intro"><p class="eyebrow">PRACTICE ARCHIVE</p><h1>أوراق تدريبية</h1><p><strong id="total-count">0</strong> ملف PDF — اختر المسابقة لعرض الأوراق.</p></section>
-<section class="paper-tools" aria-label="البحث والتصفية"><input id="paper-search" type="search" placeholder="ابحث عن سنة أو مسابقة أو ملف…" aria-label="ابحث في الأوراق"><select id="paper-filter" aria-label="تصفية حسب المسابقة"><option value="all">كل المسابقات</option></select></section><p class="paper-results" id="paper-results" aria-live="polite"></p><section id="papers-library" class="papers-library" aria-label="مكتبة الأوراق"><p class="library-loading">جارٍ تحميل قائمة الأوراق…</p></section></main>
-<footer class="site-footer"><span>معًا نحو التميز في الرياضيات</span></footer></div>
-<script src="papers-data.js"></script><script>
-(()=>{const library=document.getElementById('papers-library'),search=document.getElementById('paper-search'),filter=document.getElementById('paper-filter'),results=document.getElementById('paper-results'),competitions=window.PAPERS_DATA||[],total=competitions.reduce((n,c)=>n+c.files.length,0);document.getElementById('total-count').textContent=total;
-competitions.forEach(c=>{const o=document.createElement('option');o.value=c.folder;o.textContent=c.label;filter.append(o)});
-function fileRow(file){const li=document.createElement('li');li.className='paper-file';const info=document.createElement('div');info.className='paper-file-info';const name=document.createElement('span');name.className='paper-file-title';name.textContent=file.name;info.append(name);if(file.subfolder){const meta=document.createElement('span');meta.className='paper-file-meta';meta.textContent=file.subfolder;info.append(meta)}const actions=document.createElement('div');actions.className='paper-file-actions';const open=document.createElement('a');open.href=file.path;open.target='_blank';open.rel='noopener';open.textContent='فتح';const dl=document.createElement('a');dl.href=file.path;dl.download='';dl.textContent='تحميل ↓';dl.className='paper-download';actions.append(open,dl);li.append(info,actions);return li}
-function render(){const term=search.value.trim().toLocaleLowerCase(),selected=filter.value;library.replaceChildren();let count=0;competitions.forEach(c=>{if(selected!=='all'&&c.folder!==selected)return;const files=c.files.filter(f=>!term||(`${c.label} ${f.name} ${f.original} ${f.subfolder}`).toLocaleLowerCase().includes(term));if(!files.length)return;count+=files.length;const details=document.createElement('details');details.className='paper-section';details.open=Boolean(term)||selected!=='all';const summary=document.createElement('summary'),title=document.createElement('span');title.className='paper-section-title';title.textContent=c.label;const total=document.createElement('span');total.className='paper-count';total.textContent=files.length+' ملف';summary.append(title,total);details.append(summary);const list=document.createElement('ul');list.className='paper-file-list';files.forEach(f=>list.append(fileRow(f)));details.append(list);library.append(details)});results.textContent=term||selected!=='all'?'النتائج: '+count+' ملف':'اختر قسمًا لعرض الملفات أو ابحث بالاسم والسنة.';if(!count){const p=document.createElement('p');p.className='paper-no-results';p.textContent='لا توجد ملفات مطابقة. إذا لم تظهر الملفات بعد، أضف ملفات PDF إلى مجلد papers ثم أعد النشر.';library.append(p)}}
-search.addEventListener('input',render);filter.addEventListener('change',render);render()})();
-</script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3ead9">
+  <title>أوراق تدريبية — الأولمبياد الرياضي</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="الرئيسية">Σ</a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">الدروس</a>
+      <a href="papers.html" aria-current="page">أوراق تدريبية</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">PRACTICE ARCHIVE</p>
+      <h1>أوراق تدريبية</h1>
+      <p><strong id="total-count">—</strong> ملف PDF — اختر المسابقة لعرض الأوراق.</p>
+    </section>
+    <section class="paper-tools" aria-label="البحث والتصفية">
+      <input id="paper-search" type="search" placeholder="ابحث عن سنة أو مسابقة أو ملف…" aria-label="ابحث في الأوراق">
+      <select id="paper-filter" aria-label="تصفية حسب المسابقة">
+        <option value="all">كل المسابقات</option>
+      </select>
+    </section>
+    <p class="paper-results" id="paper-results" aria-live="polite">جارٍ قراءة ملفات المستودع…</p>
+    <section id="papers-library" class="papers-library" aria-label="مكتبة الأوراق">
+      <p class="library-loading">جارٍ تحميل قائمة الأوراق…</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>معًا نحو التميز في الرياضيات</span></footer>
+</div>
+<script>
+(() => {
+  const REPO = "Mehocha333/olympiad-community";
+  const CATEGORIES = [
+    {folder:"aime",label:"AIME"},
+    {folder:"amc8",label:"AMC 8"},
+    {folder:"amc12",label:"AMC 12"},
+    {folder:"BMC",label:"BMC"},
+    {folder:"BWMO",label:"BWMO"},
+    {folder:"imo",label:"IMO"},
+    {folder:"PAMO",label:"PAMO"},
+    {folder:"usajmo",label:"USAJMO"}
+  ];
+  const library = document.getElementById("papers-library");
+  const search = document.getElementById("paper-search");
+  const filter = document.getElementById("paper-filter");
+  const results = document.getElementById("paper-results");
+  let competitions = [];
+
+  CATEGORIES.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category.folder.toLowerCase();
+    option.textContent = category.label;
+    filter.append(option);
+  });
+
+  function prettify(filename) {
+    return filename.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function fileRow(file) {
+    const item = document.createElement("li");
+    item.className = "paper-file";
+
+    const info = document.createElement("div");
+    info.className = "paper-file-info";
+
+    const title = document.createElement("span");
+    title.className = "paper-file-title";
+    title.textContent = file.name;
+    info.append(title);
+
+    if (file.subfolder) {
+      const meta = document.createElement("span");
+      meta.className = "paper-file-meta";
+      meta.textContent = file.subfolder;
+      info.append(meta);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "paper-file-actions";
+
+    const open = document.createElement("a");
+    open.href = file.url;
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.textContent = "فتح";
+
+    const download = document.createElement("a");
+    download.href = file.url + "?download=1";
+    download.target = "_blank";
+    download.rel = "noopener";
+    download.textContent = "تحميل ↓";
+    download.className = "paper-download";
+
+    actions.append(open, download);
+    item.append(info, actions);
+    return item;
+  }
+
+  function render() {
+    const term = search.value.trim().toLocaleLowerCase();
+    const selected = filter.value;
+    library.replaceChildren();
+    let visible = 0;
+
+    competitions.forEach(category => {
+      if (selected !== "all" && category.folder.toLowerCase() !== selected) return;
+      const files = category.files.filter(file =>
+        !term || (category.label + " " + file.name + " " + file.subfolder).toLocaleLowerCase().includes(term)
+      );
+      if (!files.length) return;
+      visible += files.length;
+
+      const details = document.createElement("details");
+      details.className = "paper-section";
+      details.open = Boolean(term) || selected !== "all";
+
+      const summary = document.createElement("summary");
+      const heading = document.createElement("span");
+      heading.className = "paper-section-title";
+      heading.textContent = category.label;
+
+      const count = document.createElement("span");
+      count.className = "paper-count";
+      count.textContent = files.length + " ملف";
+      summary.append(heading, count);
+      details.append(summary);
+
+      const list = document.createElement("ul");
+      list.className = "paper-file-list";
+      files.forEach(file => list.append(fileRow(file)));
+      details.append(list);
+      library.append(details);
+    });
+
+    results.textContent = term || selected !== "all"
+      ? "النتائج: " + visible + " ملف"
+      : "اختر قسمًا لعرض الملفات أو ابحث بالاسم والسنة.";
+
+    if (!visible) {
+      const message = document.createElement("p");
+      message.className = "paper-no-results";
+      message.textContent = "لا توجد ملفات PDF في هذا القسم حتى الآن.";
+      library.append(message);
+    }
+  }
+
+  async function loadPapers() {
+    try {
+      const response = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1", {
+        headers: { "Accept": "application/vnd.github+json" }
+      });
+      if (!response.ok) throw new Error("GitHub returned " + response.status);
+      const tree = await response.json();
+      if (tree.truncated) throw new Error("The repository file list is too large to read in one request.");
+
+      competitions = CATEGORIES.map(category => {
+        const prefix = "papers/" + category.folder.toLowerCase() + "/";
+        const files = (tree.tree || [])
+          .filter(entry => entry.type === "blob" && entry.path.toLowerCase().startsWith(prefix) && entry.path.toLowerCase().endsWith(".pdf"))
+          .map(entry => {
+            const relative = entry.path.slice(prefix.length);
+            const filename = relative.split("/").pop();
+            const parts = relative.split("/");
+            return {
+              name: prettify(filename),
+              subfolder: parts.length > 1 ? parts.slice(0, -1).join(" / ") : "",
+              url: "https://github.com/" + REPO + "/raw/refs/heads/main/" + entry.path.split("/").map(encodeURIComponent).join("/")
+            };
+          })
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric:true, sensitivity:"base"}));
+        return {...category, files};
+      });
+
+      document.getElementById("total-count").textContent = competitions.reduce((sum, item) => sum + item.files.length, 0);
+      render();
+    } catch (error) {
+      results.textContent = "تعذر تحميل قائمة الأوراق من GitHub.";
+      library.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "paper-no-results";
+      message.textContent = "تحقق من اتصال الإنترنت وحاول تحديث الصفحة. " + error.message;
+      library.append(message);
+    }
+  }
+
+  search.addEventListener("input", render);
+  filter.addEventListener("change", render);
+  loadPapers();
+})();
+</script>
+</body>
+</html>
