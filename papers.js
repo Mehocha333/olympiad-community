@@ -224,7 +224,7 @@
         subtitle: pretty.subtitle,
         subfolder: relative.length > 1 ? relative.slice(0, -1).join(" / ") : "",
         url: previewUrl,
-        viewerUrl: "pdf-viewer.html?file=" + encodeURIComponent(entry.path),
+        viewerUrl: "pdf-viewer.html?v=pages-pdf-1&file=" + encodeURIComponent(entry.path),
         downloadUrl
       });
     });

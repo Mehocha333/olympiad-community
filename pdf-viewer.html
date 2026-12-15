@@ -96,14 +96,22 @@
   }
 
   const encodedPath = safeParts.map(part => encodeURIComponent(part)).join("/");
-  const rawUrl = "https://raw.githubusercontent.com/" + REPO + "/main/" + encodedPath;
+  // Load the PDF from the same GitHub Pages site, not from GitHub's raw-file host.
+  const pagesPdfUrl = new URL("./" + encodedPath, window.location.href).href;
   const downloadUrl = "https://github.com/" + REPO + "/raw/refs/heads/main/" + encodedPath + "?download=1";
-  const filename = safeParts[safeParts.length - 1].replace(/\.pdf$/i, "").replace(/[_-]+/g, " ");
+  const sourceName = safeParts[safeParts.length - 1].replace(/\.pdf$/i, "");
+  let filename = sourceName.replace(/[_-]+/g, " ").replace(/\\barabic\\b/ig, "").trim();
+  let formatted = sourceName.match(/^amc8[_-]?(\\d{4})[_-]?arabic$/i);
+  if (formatted) filename = "AMC 8 · " + formatted[1];
+  formatted = sourceName.match(/^aime(\\d{4})[_-]([12])$/i);
+  if (formatted) filename = "AIME · " + formatted[1] + " · Part " + (formatted[2] === "1" ? "I" : "II");
+  formatted = sourceName.match(/^amc12[_-]?(\\d{4})[_-]?([ab])$/i);
+  if (formatted) filename = "AMC 12 · " + formatted[1] + formatted[2].toUpperCase();
 
   title.textContent = filename;
   document.title = filename + " — الأولمبياد الرياضي";
-  frame.src = rawUrl;
-  openNew.href = rawUrl;
+  frame.src = pagesPdfUrl;
+  openNew.href = pagesPdfUrl;
   download.href = downloadUrl;
 
   frame.addEventListener("error", () => {
