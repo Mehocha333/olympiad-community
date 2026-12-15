@@ -3,39 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f3ead9">
+  <meta name="theme-color" content="#0a1728">
   <title>أوراق تدريبية — الأولمبياد الرياضي</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=transparent1">
 </head>
 <body>
-<div class="wrap">
-  <header class="site-header">
-    <a class="brand brand-image" href="index.html" aria-label="الرئيسية"><img src="assets/olympiad-logo.png" alt="شعار الأولمبياد الرياضي"></a>
-    <nav class="nav" aria-label="التنقل الرئيسي">
-      <a href="index.html">الرئيسية</a>
-      <a href="lessons.html">الدروس</a>
-      <a href="papers.html" aria-current="page">أوراق تدريبية</a>
-    </nav>
-  </header>
+<div class="site-shell">
+  
+<header class="site-header">
+  <a class="brand brand-image" href="index.html" aria-label="الرئيسية">
+    <img src="assets/olympiad-logo.png" alt="شعار الأولمبياد الرياضي">
+  </a>
+  <div class="header-id">
+    <span class="header-kicker">MATH OLYMPIAD / DIGITAL ARCHIVE</span>
+    <span class="header-name">مركز موارد الأولمبياد الرياضي</span>
+  </div>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" ><span class="nav-index">01</span>الرئيسية</a>
+    <a href="lessons.html" ><span class="nav-index">02</span>الدروس</a>
+    <a href="papers.html" aria-current="page"><span class="nav-index">03</span>أوراق تدريبية</a>
+  </nav>
+</header>
   <main>
     <section class="page-intro">
-      <p class="eyebrow">PRACTICE ARCHIVE</p>
+      <p class="eyebrow"><span class="status-dot"></span> COMPETITION ARCHIVE <i> / 003</i></p>
       <h1>أوراق تدريبية</h1>
-      <p><strong id="total-count">—</strong> ملف PDF — اختر المسابقة لعرض الأوراق.</p>
+      <p><strong id="total-count">—</strong> ملف PDF — ابحث أو اختر مسابقة لعرض الأوراق.</p>
     </section>
     <section class="paper-tools" aria-label="البحث والتصفية">
-      <input id="paper-search" type="search" placeholder="ابحث عن سنة أو مسابقة أو ملف…" aria-label="ابحث في الأوراق">
-      <select id="paper-filter" aria-label="تصفية حسب المسابقة">
-        <option value="all">كل المسابقات</option>
-      </select>
+      <label class="search-field"><span>⌕</span><input id="paper-search" type="search" placeholder="ابحث عن سنة أو مسابقة أو ملف…" aria-label="ابحث في الأوراق"></label>
+      <label class="filter-field"><span>FILTER /</span><select id="paper-filter" aria-label="تصفية حسب المسابقة"><option value="all">كل المسابقات</option></select></label>
     </section>
     <p class="paper-results" id="paper-results" aria-live="polite">جارٍ قراءة ملفات المستودع…</p>
     <section id="papers-library" class="papers-library" aria-label="مكتبة الأوراق">
       <p class="library-loading">جارٍ تحميل قائمة الأوراق…</p>
     </section>
   </main>
-  <footer class="site-footer"><span>معًا نحو التميز في الرياضيات</span></footer>
+  <footer class="site-footer">
+  <span>OLYMPIAD MATHEMATICS RESOURCE CENTER</span>
+  <span>معًا نحو التميز في الرياضيات <b>◈</b></span>
+</footer>
 </div>
 <script src="papers.js?v=f3bc8995"></script>
 </body>
