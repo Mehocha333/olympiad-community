@@ -259,13 +259,36 @@
     if (event.target.closest("a,button,summary")) playClick();
   });
 
-  let savedPreference = false;
-  try { savedPreference = localStorage.getItem(STORAGE_KEY) === "on"; } catch (_) {}
-  setButton(false, savedPreference ? "استئناف الصوت" : "تشغيل الصوت");
+  let savedPreference = true;
+  try { savedPreference = localStorage.getItem(STORAGE_KEY) !== "off"; } catch (_) {}
+  setButton(false, savedPreference ? "جارٍ تشغيل الصوت…" : "تشغيل الصوت");
 
-  if (savedPreference) {
-    document.addEventListener("pointerdown", () => {
-      if (!enabled) enableAudio();
-    }, { once: true, capture: true });
+  async function attemptAutomaticPlayback() {
+    if (!savedPreference || !setupAudio()) {
+      if (!savedPreference) setButton(false, "تشغيل الصوت");
+      return;
+    }
+    try {
+      await context.resume();
+      if (context.state === "running") {
+        enabled = true;
+        try { localStorage.setItem(STORAGE_KEY, "on"); } catch (_) {}
+        startMusic();
+        setButton(true);
+        return;
+      }
+    } catch (_) {}
+    setButton(false, "اضغط لتفعيل الصوت");
   }
+
+  function unlockOnFirstGesture() {
+    if (!savedPreference || enabled) return;
+    enableAudio();
+  }
+
+  document.addEventListener("pointerdown", unlockOnFirstGesture, { capture: true });
+  document.addEventListener("keydown", unlockOnFirstGesture, { capture: true });
+  document.addEventListener("touchstart", unlockOnFirstGesture, { capture: true, passive: true });
+
+  attemptAutomaticPlayback();
 })();
