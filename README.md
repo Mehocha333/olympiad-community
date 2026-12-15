@@ -8,28 +8,32 @@
 - `papers.html`: مكتبة الأوراق مع البحث والتصفية.
 - `styles.css`: التصميم.
 - `papers/`: ملفات PDF لكل مسابقة.
+- `papers-data.js`: فهرس ملفات PDF الذي تقرؤه صفحة الأوراق.
 
-## رفع ملفات PDF لأول مرة
-1. ثبّت GitHub Desktop: https://desktop.github.com/
-2. من GitHub Desktop اختر **File → Clone Repository → URL** والصق:
-   `https://github.com/Mehocha333/olympiad-community.git`
-3. فك ضغط ملف `here.zip` الذي يحتوي مجلدات المسابقات الثمانية.
-4. افتح المجلد المحلي للمستودع الذي استنسخته.
-5. شغّل `import_papers.bat` الموجود في جذر المستودع، ثم أدخل مسار المجلد الذي فككت فيه `here.zip`. سيضع الملفات داخل `papers/` في مجلداتها المناسبة.
-6. في GitHub Desktop اكتب رسالة مثل `Add olympiad practice papers`، ثم اضغط **Commit to main** وبعدها **Push origin**.
-
-## إضافة ملفات جديدة لاحقًا
-ضع ملفات PDF داخل المجلد المناسب في `papers/`: `aime`, `amc8`, `amc12`, `BMC`, `BWMO`, `imo`, `PAMO`, `usajmo`. يمكن استخدام مجلدات فرعية. بعد ذلك اعمل Commit وPush فقط؛ سيعيد GitHub Actions إنشاء `papers-data.js` تلقائيًا ثم ينشر الموقع.
-
-## تفعيل النشر مرة واحدة
+## تفعيل النشر على GitHub Pages (مرة واحدة)
 1. افتح **Settings → Pages** في المستودع.
-2. ضمن **Build and deployment** اختر **GitHub Actions** من **Source**.
+2. في **Build and deployment → Source** اختر **Deploy from a branch**.
+3. اختر الفرع **main** والمجلد **/(root)** ثم اضغط **Save**.
 
-بعد هذه الخطوة، كل عملية Push إلى `main` تنشر الموقع تلقائيًا.
+سيكون رابط الموقع:
+https://mehocha333.github.io/olympiad-community/
+
+## رفع ملفات PDF
+1. ثبّت GitHub Desktop: https://desktop.github.com/
+2. استنسخ المستودع عبر **File → Clone Repository → URL**:
+   `https://github.com/Mehocha333/olympiad-community.git`
+3. فك ضغط أرشيف `here.zip`.
+4. شغّل `import_papers.bat` من المجلد المحلي للمستودع، وأدخل مسار المجلد الذي فككت فيه الأرشيف. سينسخ مجلدات المسابقات الثمانية إلى `papers/`.
+5. شغّل `build_papers.bat` لتحديث فهرس الملفات `papers-data.js`.
+6. في GitHub Desktop نفّذ **Commit to main** ثم **Push origin**.
+
+## إضافة ملفات لاحقًا
+أضف ملفات PDF إلى مجلد المسابقة المناسب داخل `papers/`، ثم شغّل `build_papers.bat`، وبعدها Commit وPush. سيحدّث GitHub Pages الموقع تلقائيًا من فرع `main`.
 
 ## المعاينة المحلية
-شغّل `build_papers.bat` أو `python build_papers.py` لإنشاء فهرس الأوراق، ثم افتح `index.html` أو شغّل:
+شغّل `build_papers.bat` ثم:
 `python -m http.server 8000`
+وافتح `http://localhost:8000`.
 
 ## الحالة الحالية
-كود الموقع وسير عمل النشر ومجلدات المسابقات موجودة على GitHub. ملفات PDF الـ149 من الأرشيف لم تُرفع بعد؛ استخدم خطوات الرفع الأولى أعلاه لإضافتها دفعة واحدة من جهازك.
+كود الموقع ومجلدات المسابقات موجودة. ملفات PDF الأصلية لم تُرفع بعد، وسيبقى عداد المكتبة صفرًا حتى تضيفها.
