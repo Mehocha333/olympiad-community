@@ -1,39 +1,31 @@
 # الأولمبياد الرياضي
 
-موقع عربي بسيط بطابع ريترو لدروس الرياضيات الأولمبية وأوراق التدريب.
+موقع عربي بطابع ريترو لموارد الأولمبياد الرياضي.
 
 ## الصفحات
 - `index.html`: الرئيسية.
-- `lessons.html`: فروع الدروس.
-- `papers.html`: مكتبة الأوراق مع البحث والتصفية.
+- `lessons.html`: الدروس.
+- `papers.html`: مكتبة أوراق التدريب.
+- `papers.js`: يكتشف مجلدات المسابقات وملفات PDF تلقائيًا.
 - `styles.css`: التصميم.
-- `papers/`: ملفات PDF لكل مسابقة.
-- `papers-data.js`: فهرس ملفات PDF الذي تقرؤه صفحة الأوراق.
+- `papers/`: ملفات PDF.
 
-## تفعيل النشر على GitHub Pages (مرة واحدة)
-1. افتح **Settings → Pages** في المستودع.
-2. في **Build and deployment → Source** اختر **Deploy from a branch**.
-3. اختر الفرع **main** والمجلد **/(root)** ثم اضغط **Save**.
+## إضافة ملفات PDF يدويًا من GitHub
+1. افتح مجلد `papers/` في المستودع.
+2. افتح مجلد المسابقة التي تريد إضافة الملفات إليها، أو أنشئ مجلدًا جديدًا للمسابقة.
+3. اختر **Add file → Upload files**، ثم اسحب ملفات PDF إلى الصفحة.
+4. اضغط **Commit changes**.
 
-سيكون رابط الموقع:
-https://mehocha333.github.io/olympiad-community/
+يمكن وضع الملفات داخل مجلدات فرعية. صفحة أوراق التدريب تقرأ شجرة الملفات من GitHub وتعرض مجلدات المسابقات تلقائيًا؛ لا يلزم تحديث JavaScript أو إنشاء فهرس يدوي بعد إضافة الملفات.
 
-## رفع ملفات PDF
-1. ثبّت GitHub Desktop: https://desktop.github.com/
-2. استنسخ المستودع عبر **File → Clone Repository → URL**:
-   `https://github.com/Mehocha333/olympiad-community.git`
-3. فك ضغط أرشيف `here.zip`.
-4. شغّل `import_papers.bat` من المجلد المحلي للمستودع، وأدخل مسار المجلد الذي فككت فيه الأرشيف. سينسخ مجلدات المسابقات الثمانية إلى `papers/`.
-5. شغّل `build_papers.bat` لتحديث فهرس الملفات `papers-data.js`.
-6. في GitHub Desktop نفّذ **Commit to main** ثم **Push origin**.
+## النشر
+الموقع منشور عبر GitHub Pages من فرع `main` والمجلد `/(root)`. بعد كل Commit على `main`، ينشر GitHub Pages التغييرات تلقائيًا.
 
-## إضافة ملفات لاحقًا
-أضف ملفات PDF إلى مجلد المسابقة المناسب داخل `papers/`، ثم شغّل `build_papers.bat`، وبعدها Commit وPush. سيحدّث GitHub Pages الموقع تلقائيًا من فرع `main`.
+الرابط: https://mehocha333.github.io/olympiad-community/
 
-## المعاينة المحلية
-شغّل `build_papers.bat` ثم:
+## معاينة محلية
+شغّل خادمًا محليًا داخل مجلد المشروع:
 `python -m http.server 8000`
-وافتح `http://localhost:8000`.
+ثم افتح `http://localhost:8000`.
 
-## الحالة الحالية
-كود الموقع ومجلدات المسابقات موجودة. ملفات PDF الأصلية لم تُرفع بعد، وسيبقى عداد المكتبة صفرًا حتى تضيفها.
+ملاحظة: لا تضع ملف ZIP نفسه داخل `papers/`؛ ارفع ملفات PDF فقط.
