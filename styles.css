@@ -241,3 +241,47 @@ a,button{-webkit-tap-highlight-color:transparent}
   .lesson-card p,.portal-card p{font-size:17px}
   .paper-file-title{font-size:17px}
 }
+
+
+/* Arabic typography: Amiri, loaded from Google Fonts */
+html,body{font-family:"Amiri",Georgia,"Times New Roman",serif;font-size:18px;line-height:1.85}
+h1,h2,h3,p,.header-name,.nav a,.hero-subtitle,.action-button,.portal-card h3,.portal-card p,.portal-link,
+.page-intro h1,.page-intro>p:last-child,.paper-tools input,.paper-tools select,.paper-results,
+.paper-section-title,.paper-count,.paper-file-title,.paper-file-subtitle,.paper-file-meta,
+.paper-file-actions,.paper-file-actions a,.lesson-card h2,.lesson-card p,.coming-soon,
+.pdf-viewer-title,.pdf-viewer-actions a,.pdf-viewer-fallback{font-family:"Amiri",Georgia,"Times New Roman",serif}
+.header-name{font-size:19px;line-height:1.5}
+.nav a{font-size:16px;line-height:1.45}
+.hero h1{font-size:clamp(58px,7vw,88px);line-height:1.32;letter-spacing:0}
+.hero-subtitle{font-size:clamp(19px,2.2vw,24px);line-height:1.85;max-width:520px}
+.action-button{font-size:17px;line-height:1.5}
+.section-heading h2{font-size:32px;line-height:1.35}
+.section-note{font-size:11px}
+.portal-card h3{font-size:29px;line-height:1.35;margin-top:16px}
+.portal-card p{font-size:17px;line-height:1.8;max-width:450px}
+.portal-link{font-size:15px}
+.page-intro h1{font-size:clamp(45px,5.4vw,60px);line-height:1.3;letter-spacing:0}
+.page-intro>p:last-child{font-size:18px;line-height:1.8}
+.page-intro strong{font-size:23px}
+.paper-tools input,.paper-tools select{font-size:17px}
+.paper-results{font-size:15px;letter-spacing:0;line-height:1.6}
+.paper-section-title{font-size:25px;line-height:1.45}
+.paper-section-subtitle{font-size:10px}
+.paper-count{font-size:15px;line-height:1.5}
+.paper-file-title{font-size:18px;line-height:1.55}
+.paper-file-subtitle{font-size:14px;line-height:1.65}
+.paper-file-meta{font-size:12px}
+.paper-file-actions{font-size:15px}
+.paper-file-actions a{font-size:15px}
+.lesson-card h2{font-size:29px;line-height:1.4}
+.lesson-card p{font-size:18px;line-height:1.85}
+.coming-soon{font-size:14px}
+.site-footer{font-size:13px;letter-spacing:0}
+.site-footer span:first-child{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.12em}
+@media(max-width:760px){
+  .header-name{font-size:17px}
+  .hero h1{font-size:clamp(52px,13vw,70px)}
+  .portal-card h3,.lesson-card h2{font-size:27px}
+  .lesson-card p,.portal-card p{font-size:17px}
+  .paper-file-title{font-size:17px}
+}
