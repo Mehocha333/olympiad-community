@@ -28,52 +28,52 @@
     const key = folder.trim().toLowerCase();
     if (CATEGORY_NAMES[key]) return CATEGORY_NAMES[key];
     return {
-      label: folder.replace(/\\s+ARABIC$/i, "").trim(),
+      label: folder.replace(/\s+ARABIC$/i, "").trim(),
       subtitle: "Practice papers"
     };
   }
 
   function formatPaper(folder, filename) {
-    const stem = filename.replace(/\\.pdf$/i, "").trim();
-    const normalized = stem.replace(/\\s+/g, " ").replace(/_/g, " ");
+    const stem = filename.replace(/\.pdf$/i, "").trim();
+    const normalized = stem.replace(/\s+/g, " ").replace(/_/g, " ");
     const folderKey = folder.toLowerCase();
     let name = normalized;
     let subtitle = "";
 
     let match;
 
-    if (folderKey.includes("amc8") && (match = stem.match(/^amc8[_-]?(\\d{4})[_-]?arabic$/i))) {
+    if (folderKey.includes("amc8") && (match = stem.match(/^amc8[_-]?(\d{4})[_-]?arabic$/i))) {
       name = "AMC 8 · " + match[1];
       subtitle = "النسخة العربية";
-    } else if (folderKey.includes("aime") && (match = stem.match(/^aime(\\d{4})[_-]([12])$/i))) {
+    } else if (folderKey.includes("aime") && (match = stem.match(/^aime(\d{4})[_-]([12])$/i))) {
       name = "AIME · " + match[1] + " · Part " + (match[2] === "1" ? "I" : "II");
       subtitle = "النسخة العربية";
-    } else if (folderKey.includes("amc12") && /translated/i.test(stem) && (match = stem.match(/(\\d{4})[_-](\\d{4})/))) {
+    } else if (folderKey.includes("amc12") && /translated/i.test(stem) && (match = stem.match(/(\d{4})[_-](\d{4})/))) {
       name = "AMC 12 · " + match[1] + "–" + match[2];
       subtitle = "نسخة مترجمة";
-    } else if (folderKey.includes("amc12") && (match = stem.match(/amc12[_-]?(\\d{4})[_-]?([ab])(?:[_-]|$)/i))) {
+    } else if (folderKey.includes("amc12") && (match = stem.match(/amc12[_-]?(\d{4})[_-]?([ab])(?:[_-]|$)/i))) {
       name = "AMC 12 · " + match[1] + match[2].toUpperCase();
       subtitle = "النسخة العربية";
-    } else if (folderKey.includes("amc12") && (match = stem.match(/^amc12[_-]?(\\d{4})$/i))) {
+    } else if (folderKey.includes("amc12") && (match = stem.match(/^amc12[_-]?(\d{4})$/i))) {
       name = "AMC 12 · " + match[1];
       subtitle = "النسخة العربية";
-    } else if (folderKey.includes("baltic") && /geometry/i.test(stem) && (match = stem.match(/(\\d{4})-(\\d{4})/))) {
+    } else if (folderKey.includes("baltic") && /geometry/i.test(stem) && (match = stem.match(/(\d{4})-(\d{4})/))) {
       name = "Baltic Way · Geometry";
       subtitle = match[1] + "–" + match[2] + " · النسخة العربية";
     } else if (folderKey.includes("baltic") && /solutions/i.test(stem)) {
       name = "Baltic Way · With Solutions";
       subtitle = "النسخة العربية";
-    } else if (folderKey.includes("pamo") && (match = stem.match(/(\\d{4})[_-](\\d{4})/))) {
+    } else if (folderKey.includes("pamo") && (match = stem.match(/(\d{4})[_-](\d{4})/))) {
       name = "PAMO · " + match[1] + "–" + match[2];
       subtitle = "مجموعة مسائل";
-    } else if (folderKey.includes("usajmo") && (match = stem.match(/(\\d{4})[_-](\\d{4})/))) {
+    } else if (folderKey.includes("usajmo") && (match = stem.match(/(\d{4})[_-](\d{4})/))) {
       name = "USAJMO · " + match[1] + "–" + match[2];
       subtitle = /solutions/i.test(stem) ? "مع الحلول" : "أوراق المسابقة";
     } else {
       name = normalized
-        .replace(/\\barabic\\b/ig, "")
-        .replace(/\\bwith solutions\\b/ig, "· With Solutions")
-        .replace(/\\s+/g, " ")
+        .replace(/\barabic\b/ig, "")
+        .replace(/\bwith solutions\b/ig, "· With Solutions")
+        .replace(/\s+/g, " ")
         .trim();
 
       if (/solutions/i.test(stem)) subtitle = "مع الحلول";
