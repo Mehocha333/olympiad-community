@@ -5,42 +5,15 @@
   const TREE_URL = "https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1";
 
   const CATEGORY_NAMES = {
-    "aime arabic": {
-      label: "AIME",
-      subtitle: "American Invitational Mathematics Examination"
-    },
-    "amc8 arabic": {
-      label: "AMC 8",
-      subtitle: "American Mathematics Competitions"
-    },
-    "amc12 arabic": {
-      label: "AMC 12",
-      subtitle: "American Mathematics Competitions"
-    },
-    "baltic way math contest arabic": {
-      label: "Baltic Way",
-      subtitle: "Baltic Way Mathematical Contest"
-    },
-    "pamo arabic": {
-      label: "PAMO",
-      subtitle: "Pan African Mathematics Olympiad"
-    },
-    "usajmo arabic": {
-      label: "USAJMO",
-      subtitle: "USA Junior Mathematical Olympiad"
-    },
-    "bmc": {
-      label: "BMC",
-      subtitle: "Baltic Mathematical Contest"
-    },
-    "bwmo": {
-      label: "BWMO",
-      subtitle: "Baltic Way Mathematical Olympiad"
-    },
-    "imo": {
-      label: "IMO",
-      subtitle: "International Mathematical Olympiad"
-    }
+    "aime arabic": {label:"AIME", subtitle:"American Invitational Mathematics Examination"},
+    "amc8 arabic": {label:"AMC 8", subtitle:"American Mathematics Competitions"},
+    "amc12 arabic": {label:"AMC 12", subtitle:"American Mathematics Competitions"},
+    "baltic way math contest arabic": {label:"Baltic Way", subtitle:"Baltic Way Mathematical Contest"},
+    "pamo arabic": {label:"PAMO", subtitle:"Pan African Mathematics Olympiad"},
+    "usajmo arabic": {label:"USAJMO", subtitle:"USA Junior Mathematical Olympiad"},
+    "bmc": {label:"BMC", subtitle:"Baltic Mathematical Contest"},
+    "bwmo": {label:"BWMO", subtitle:"Baltic Way Mathematical Olympiad"},
+    "imo": {label:"IMO", subtitle:"International Mathematical Olympiad"}
   };
 
   const library = document.getElementById("papers-library");
@@ -52,19 +25,63 @@
   let competitions = [];
 
   function categoryInfo(folder) {
-    const normalized = folder.trim().toLowerCase();
-    if (CATEGORY_NAMES[normalized]) return CATEGORY_NAMES[normalized];
-
-    const clean = folder.replace(/\s+ARABIC$/i, "").trim();
-    return { label: clean, subtitle: "Practice papers" };
+    const key = folder.trim().toLowerCase();
+    if (CATEGORY_NAMES[key]) return CATEGORY_NAMES[key];
+    return {
+      label: folder.replace(/\\s+ARABIC$/i, "").trim(),
+      subtitle: "Practice papers"
+    };
   }
 
-  function prettify(filename) {
-    return filename
-      .replace(/\.pdf$/i, "")
-      .replace(/[_-]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
+  function formatPaper(folder, filename) {
+    const stem = filename.replace(/\\.pdf$/i, "").trim();
+    const normalized = stem.replace(/\\s+/g, " ").replace(/_/g, " ");
+    const folderKey = folder.toLowerCase();
+    let name = normalized;
+    let subtitle = "";
+
+    let match;
+
+    if (folderKey.includes("amc8") && (match = stem.match(/^amc8[_-]?(\\d{4})[_-]?arabic$/i))) {
+      name = "AMC 8 · " + match[1];
+      subtitle = "النسخة العربية";
+    } else if (folderKey.includes("aime") && (match = stem.match(/^aime(\\d{4})[_-]([12])$/i))) {
+      name = "AIME · " + match[1] + " · Part " + (match[2] === "1" ? "I" : "II");
+      subtitle = "النسخة العربية";
+    } else if (folderKey.includes("amc12") && /translated/i.test(stem) && (match = stem.match(/(\\d{4})[_-](\\d{4})/))) {
+      name = "AMC 12 · " + match[1] + "–" + match[2];
+      subtitle = "نسخة مترجمة";
+    } else if (folderKey.includes("amc12") && (match = stem.match(/amc12[_-]?(\\d{4})[_-]?([ab])(?:[_-]|$)/i))) {
+      name = "AMC 12 · " + match[1] + match[2].toUpperCase();
+      subtitle = "النسخة العربية";
+    } else if (folderKey.includes("amc12") && (match = stem.match(/^amc12[_-]?(\\d{4})$/i))) {
+      name = "AMC 12 · " + match[1];
+      subtitle = "النسخة العربية";
+    } else if (folderKey.includes("baltic") && /geometry/i.test(stem) && (match = stem.match(/(\\d{4})-(\\d{4})/))) {
+      name = "Baltic Way · Geometry";
+      subtitle = match[1] + "–" + match[2] + " · النسخة العربية";
+    } else if (folderKey.includes("baltic") && /solutions/i.test(stem)) {
+      name = "Baltic Way · With Solutions";
+      subtitle = "النسخة العربية";
+    } else if (folderKey.includes("pamo") && (match = stem.match(/(\\d{4})[_-](\\d{4})/))) {
+      name = "PAMO · " + match[1] + "–" + match[2];
+      subtitle = "مجموعة مسائل";
+    } else if (folderKey.includes("usajmo") && (match = stem.match(/(\\d{4})[_-](\\d{4})/))) {
+      name = "USAJMO · " + match[1] + "–" + match[2];
+      subtitle = /solutions/i.test(stem) ? "مع الحلول" : "أوراق المسابقة";
+    } else {
+      name = normalized
+        .replace(/\\barabic\\b/ig, "")
+        .replace(/\\bwith solutions\\b/ig, "· With Solutions")
+        .replace(/\\s+/g, " ")
+        .trim();
+
+      if (/solutions/i.test(stem)) subtitle = "مع الحلول";
+      else if (/translated/i.test(stem)) subtitle = "نسخة مترجمة";
+      else if (folderKey.includes("arabic")) subtitle = "النسخة العربية";
+    }
+
+    return {name, subtitle};
   }
 
   function paperCount(count) {
@@ -85,6 +102,13 @@
     title.className = "paper-file-title";
     title.textContent = file.name;
     info.append(title);
+
+    if (file.subtitle) {
+      const subtitle = document.createElement("span");
+      subtitle.className = "paper-file-subtitle";
+      subtitle.textContent = file.subtitle;
+      info.append(subtitle);
+    }
 
     if (file.subfolder) {
       const meta = document.createElement("span");
@@ -116,7 +140,6 @@
     const term = search.value.trim().toLocaleLowerCase();
     const selected = filter.value;
     library.replaceChildren();
-
     let visible = 0;
 
     competitions.forEach(category => {
@@ -124,7 +147,7 @@
 
       const files = category.files.filter(file =>
         !term ||
-        (category.label + " " + category.subtitle + " " + file.name + " " + file.subfolder)
+        (category.label + " " + category.subtitle + " " + file.name + " " + file.subtitle + " " + file.subfolder)
           .toLocaleLowerCase()
           .includes(term)
       );
@@ -137,7 +160,6 @@
       details.open = Boolean(term) || selected !== "all";
 
       const summary = document.createElement("summary");
-
       const heading = document.createElement("span");
       heading.className = "paper-section-heading";
 
@@ -192,15 +214,13 @@
       const relative = parts.slice(2);
       if (!groups.has(folder)) groups.set(folder, []);
 
-      const encodedPath = entry.path
-        .split("/")
-        .map(part => encodeURIComponent(part))
-        .join("/");
-
+      const encodedPath = entry.path.split("/").map(part => encodeURIComponent(part)).join("/");
       const githubFile = "https://github.com/" + REPO + "/raw/refs/heads/main/" + encodedPath;
+      const pretty = formatPaper(folder, relative[relative.length - 1]);
 
       groups.get(folder).push({
-        name: prettify(relative[relative.length - 1]),
+        name: pretty.name,
+        subtitle: pretty.subtitle,
         subfolder: relative.length > 1 ? relative.slice(0, -1).join(" / ") : "",
         url: githubFile,
         downloadUrl: githubFile + "?download=1"
@@ -215,18 +235,15 @@
           label: info.label,
           subtitle: info.subtitle,
           files: files.sort((a, b) =>
-            a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+            a.name.localeCompare(b.name, undefined, {numeric:true, sensitivity:"base"})
           )
         };
       })
-      .sort((a, b) =>
-        a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" })
-      );
+      .sort((a, b) => a.label.localeCompare(b.label, undefined, {numeric:true, sensitivity:"base"}));
 
     totalCount.textContent = competitions.reduce((sum, category) => sum + category.files.length, 0);
 
     filter.replaceChildren();
-
     const all = document.createElement("option");
     all.value = "all";
     all.textContent = "كل المسابقات";
@@ -244,21 +261,15 @@
 
   async function loadPapers() {
     try {
-      const response = await fetch(TREE_URL, {
-        headers: { Accept: "application/vnd.github+json" }
-      });
-
+      const response = await fetch(TREE_URL, {headers:{Accept:"application/vnd.github+json"}});
       if (!response.ok) throw new Error("GitHub returned " + response.status);
-
       const tree = await response.json();
       if (tree.truncated) throw new Error("GitHub returned an incomplete file list.");
-
       buildLibrary(tree.tree || []);
     } catch (error) {
       totalCount.textContent = "—";
       results.textContent = "تعذر تحميل قائمة الأوراق من GitHub.";
       library.replaceChildren();
-
       const message = document.createElement("p");
       message.className = "paper-no-results";
       message.textContent = "تحقق من اتصال الإنترنت وحاول تحديث الصفحة. " + error.message;
