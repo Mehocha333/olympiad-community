@@ -74,7 +74,6 @@
   const formulaPool = formulas.map((source) => {
     const template = document.createElement("span");
     template.className = "math-formula";
-    template.style.fontSize = "20px";
     template.innerHTML = katex.renderToString(source, {
       throwOnError: false,
       strict: "ignore",

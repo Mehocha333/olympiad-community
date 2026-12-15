@@ -996,7 +996,7 @@ html[data-theme="light"] .theme-toggle:hover{border-color:#087f9f;box-shadow:0 0
   will-change:transform,opacity;
   animation:math-life var(--math-life,1200ms) cubic-bezier(.2,.65,.25,1) both;
 }
-.math-formula{display:inline-flex;align-items:center;white-space:nowrap;font-size:20px}
+.math-formula{display:inline-flex;align-items:center;white-space:nowrap;font-size:1em}
 .math-formula .katex{font-size:1em;color:inherit}
 .math-depth-mid .math-float{color:#8cddff;text-shadow:0 0 10px rgba(67,177,255,.27)}
 .math-depth-near .math-float{color:#e1f8ff;text-shadow:0 0 12px rgba(89,198,255,.3)}
@@ -1012,7 +1012,7 @@ html[data-theme="light"] .theme-toggle:hover{border-color:#087f9f;box-shadow:0 0
   position:fixed;left:-100000px;top:0;z-index:-1;
   display:flex;flex-direction:column;align-items:flex-start;
   width:max-content;visibility:hidden;pointer-events:none;
-  white-space:nowrap;contain:layout style paint;
+  white-space:nowrap;font-size:20px;contain:layout style paint;
 }
 .site-shell{position:relative;z-index:1}
 .audio-toggle,.theme-toggle{z-index:9999}
