@@ -8,6 +8,7 @@
   button.setAttribute("aria-pressed", "false");
   button.innerHTML = '<span class="audio-led" aria-hidden="true"></span><span class="audio-label">تشغيل الصوت</span><span class="audio-meta">AUDIO / OFF</span>';
   button.title = "تشغيل الموسيقى والمؤثرات الصوتية";
+  button.setAttribute("aria-label", "تشغيل الموسيقى والمؤثرات الصوتية");
   document.body.append(button);
 
   let context = null;
@@ -16,13 +17,13 @@
   let sfx = null;
   let padBus = null;
   let arpBus = null;
-  let reverb = null;
-  let feedback = null;
   let chordTimer = null;
   let arpTimer = null;
   let chordIndex = 0;
   let arpIndex = 0;
   let enabled = false;
+  let enabling = false;
+  let savedPreference = true;
   let lastHoverAt = 0;
 
   const chords = [
@@ -38,25 +39,16 @@
     button.setAttribute("aria-pressed", String(isOn));
     button.querySelector(".audio-label").textContent = message || (isOn ? "إيقاف الصوت" : "تشغيل الصوت");
     button.querySelector(".audio-meta").textContent = isOn ? "AUDIO / ON" : "AUDIO / OFF";
+    button.setAttribute("aria-label", message || (isOn ? "إيقاف الموسيقى والمؤثرات الصوتية" : "تشغيل الموسيقى والمؤثرات الصوتية"));
+  }
+
+  function savePreference(value) {
+    savedPreference = value;
+    try { localStorage.setItem(STORAGE_KEY, value ? "on" : "off"); } catch (_) {}
   }
 
   function midiFrequency(note) {
     return 440 * Math.pow(2, (note - 69) / 12);
-  }
-
-  function makeReverb(ctx) {
-    const length = Math.floor(ctx.sampleRate * 2.8);
-    const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
-    for (let channel = 0; channel < 2; channel++) {
-      const data = impulse.getChannelData(channel);
-      for (let i = 0; i < length; i++) {
-        const fade = Math.pow(1 - i / length, 3.5);
-        data[i] = (Math.random() * 2 - 1) * fade * 0.22;
-      }
-    }
-    const convolver = ctx.createConvolver();
-    convolver.buffer = impulse;
-    return convolver;
   }
 
   function setupAudio() {
@@ -68,63 +60,80 @@
       return false;
     }
 
-    context = new AudioContextClass();
-    master = context.createGain();
-    music = context.createGain();
-    sfx = context.createGain();
-    padBus = context.createGain();
-    arpBus = context.createGain();
-    const padFilter = context.createBiquadFilter();
-    const arpFilter = context.createBiquadFilter();
+    try {
+      context = new AudioContextClass();
+      master = context.createGain();
+      music = context.createGain();
+      sfx = context.createGain();
+      padBus = context.createGain();
+      arpBus = context.createGain();
 
-    master.gain.value = 0.72;
-    music.gain.value = 0.0001;
-    sfx.gain.value = 0.68;
-    padBus.gain.value = 0.8;
-    arpBus.gain.value = 0.23;
+      const padFilter = context.createBiquadFilter();
+      const arpFilter = context.createBiquadFilter();
+      padFilter.type = "lowpass";
+      padFilter.frequency.value = 1150;
+      padFilter.Q.value = 0.45;
+      arpFilter.type = "lowpass";
+      arpFilter.frequency.value = 2600;
+      arpFilter.Q.value = 0.6;
 
-    padFilter.type = "lowpass";
-    padFilter.frequency.value = 1150;
-    padFilter.Q.value = 0.45;
-    arpFilter.type = "lowpass";
-    arpFilter.frequency.value = 2600;
-    arpFilter.Q.value = 0.6;
+      master.gain.value = 0.72;
+      music.gain.value = 0.0001;
+      sfx.gain.value = 0.68;
+      padBus.gain.value = 0.8;
+      arpBus.gain.value = 0.23;
 
-    reverb = makeReverb(context);
-    feedback = context.createGain();
-    const delay = context.createDelay(1.2);
-    const wet = context.createGain();
-    delay.delayTime.value = 0.38;
-    feedback.gain.value = 0.18;
-    wet.gain.value = 0.22;
+      const delay = context.createDelay(1.2);
+      const feedback = context.createGain();
+      const wet = context.createGain();
+      const convolver = context.createConvolver();
+      const impulseLength = Math.floor(context.sampleRate * 2.8);
+      const impulse = context.createBuffer(2, impulseLength, context.sampleRate);
+      for (let channel = 0; channel < 2; channel += 1) {
+        const data = impulse.getChannelData(channel);
+        for (let i = 0; i < impulseLength; i += 1) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / impulseLength, 3.5) * 0.22;
+        }
+      }
+      convolver.buffer = impulse;
+      delay.delayTime.value = 0.38;
+      feedback.gain.value = 0.18;
+      wet.gain.value = 0.22;
 
-    padBus.connect(padFilter);
-    padFilter.connect(music);
-    arpBus.connect(arpFilter);
-    arpFilter.connect(music);
-    arpFilter.connect(delay);
-    delay.connect(reverb);
-    reverb.connect(wet);
-    wet.connect(music);
-    music.connect(master);
-    sfx.connect(master);
-    master.connect(context.destination);
-    return true;
+      padBus.connect(padFilter);
+      padFilter.connect(music);
+      arpBus.connect(arpFilter);
+      arpFilter.connect(music);
+      arpFilter.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(convolver);
+      convolver.connect(wet);
+      wet.connect(music);
+      music.connect(master);
+      sfx.connect(master);
+      master.connect(context.destination);
+      return true;
+    } catch (error) {
+      try { if (context && context.close) context.close(); } catch (_) {}
+      context = master = music = sfx = padBus = arpBus = null;
+      setButton(false, "تعذّر تهيئة الصوت");
+      return false;
+    }
   }
 
   function playPadChord() {
     if (!context || !enabled) return;
     const now = context.currentTime;
     const chord = chords[chordIndex % chords.length];
-    chordIndex++;
+    chordIndex += 1;
 
     chord.forEach((note, index) => {
       const osc = context.createOscillator();
       const voiceGain = context.createGain();
       const pan = context.createStereoPanner ? context.createStereoPanner() : null;
-      const baseFreq = midiFrequency(note);
       osc.type = index === 0 ? "sine" : "triangle";
-      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.setValueAtTime(midiFrequency(note), now);
       osc.detune.setValueAtTime(index % 2 ? -4 : 4, now);
       voiceGain.gain.setValueAtTime(0.0001, now);
       voiceGain.gain.linearRampToValueAtTime(index === 0 ? 0.045 : 0.024, now + 2.3);
@@ -147,7 +156,7 @@
     if (!context || !enabled) return;
     const chord = chords[(chordIndex + chords.length - 1) % chords.length];
     const note = chord[arpPattern[arpIndex % arpPattern.length]] + 12 + (arpIndex % 8 === 4 ? 12 : 0);
-    arpIndex++;
+    arpIndex += 1;
     const now = context.currentTime;
     const osc = context.createOscillator();
     const env = context.createGain();
@@ -190,7 +199,7 @@
   }
 
   function tone(frequency, duration, volume, sweep, wave) {
-    if (!context || !enabled) return;
+    if (!context || !enabled || context.state !== "running" || !sfx) return;
     const now = context.currentTime;
     const osc = context.createOscillator();
     const env = context.createGain();
@@ -216,36 +225,45 @@
   }
 
   async function enableAudio() {
-    if (!setupAudio()) return;
+    if (enabled || enabling) return enabled;
+    if (!setupAudio()) return false;
+    enabling = true;
     try {
       await context.resume();
+      if (context.state !== "running") {
+        setButton(false, "اضغط لتفعيل الصوت");
+        return false;
+      }
       enabled = true;
-      try { localStorage.setItem(STORAGE_KEY, "on"); } catch (_) {}
+      savePreference(true);
       startMusic();
       setButton(true);
       playClick();
+      return true;
     } catch (_) {
-      setButton(false, "تعذّر تشغيل الصوت");
+      setButton(false, "اضغط لتفعيل الصوت");
+      return false;
+    } finally {
+      enabling = false;
     }
   }
 
   function disableAudio() {
     enabled = false;
-    try { localStorage.setItem(STORAGE_KEY, "off"); } catch (_) {}
+    savePreference(false);
     stopMusic();
     setButton(false);
   }
 
-  button.addEventListener("click", () => {
-    if (enabled) {
-      disableAudio();
-    } else {
-      enableAudio();
-    }
-  });
+  async function toggleAudio() {
+    if (enabled) disableAudio();
+    else await enableAudio();
+  }
+
+  button.addEventListener("click", toggleAudio);
 
   document.addEventListener("pointerover", event => {
-    if (!enabled || event.pointerType === "touch") return;
+    if (!enabled || event.pointerType === "touch" || !(event.target instanceof Element)) return;
     const target = event.target.closest("a,button,summary,select");
     if (!target || target === button || target.contains(event.relatedTarget)) return;
     const now = performance.now();
@@ -255,40 +273,45 @@
   });
 
   document.addEventListener("click", event => {
-    if (!enabled || event.target.closest(".audio-toggle")) return;
+    if (!enabled || !(event.target instanceof Element) || event.target.closest(".audio-toggle")) return;
     if (event.target.closest("a,button,summary")) playClick();
   });
 
-  let savedPreference = true;
   try { savedPreference = localStorage.getItem(STORAGE_KEY) !== "off"; } catch (_) {}
-  setButton(false, savedPreference ? "جارٍ تشغيل الصوت…" : "تشغيل الصوت");
+  setButton(false, savedPreference ? "اضغط لتفعيل الصوت" : "تشغيل الصوت");
 
   async function attemptAutomaticPlayback() {
-    if (!savedPreference || !setupAudio()) {
-      if (!savedPreference) setButton(false, "تشغيل الصوت");
-      return;
-    }
+    if (!savedPreference || !setupAudio()) return;
     try {
       await context.resume();
-      if (context.state === "running") {
+      if (context.state === "running" && savedPreference) {
         enabled = true;
-        try { localStorage.setItem(STORAGE_KEY, "on"); } catch (_) {}
         startMusic();
         setButton(true);
-        return;
+      } else {
+        setButton(false, "اضغط لتفعيل الصوت");
       }
-    } catch (_) {}
-    setButton(false, "اضغط لتفعيل الصوت");
+    } catch (_) {
+      setButton(false, "اضغط لتفعيل الصوت");
+    }
   }
 
-  function unlockOnFirstGesture() {
-    if (!savedPreference || enabled) return;
+  function unlockOnFirstGesture(event) {
+    if (!savedPreference || enabled || enabling) return;
+    if (event.target instanceof Element && event.target.closest(".audio-toggle")) return;
     enableAudio();
   }
 
-  document.addEventListener("pointerdown", unlockOnFirstGesture, { capture: true });
+  document.addEventListener("pointerdown", unlockOnFirstGesture, { capture: true, passive: true });
   document.addEventListener("keydown", unlockOnFirstGesture, { capture: true });
-  document.addEventListener("touchstart", unlockOnFirstGesture, { capture: true, passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && enabled && context && context.state === "suspended") {
+      context.resume().then(() => {
+        if (context.state === "running") startMusic();
+      }).catch(() => {});
+    }
+  });
 
   attemptAutomaticPlayback();
 })();
