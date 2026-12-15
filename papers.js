@@ -215,15 +215,16 @@
       if (!groups.has(folder)) groups.set(folder, []);
 
       const encodedPath = entry.path.split("/").map(part => encodeURIComponent(part)).join("/");
-      const githubFile = "https://github.com/" + REPO + "/raw/refs/heads/main/" + encodedPath;
+      const previewUrl = "https://github.com/" + REPO + "/blob/main/" + encodedPath;
+      const downloadUrl = "https://github.com/" + REPO + "/raw/refs/heads/main/" + encodedPath + "?download=1";
       const pretty = formatPaper(folder, relative[relative.length - 1]);
 
       groups.get(folder).push({
         name: pretty.name,
         subtitle: pretty.subtitle,
         subfolder: relative.length > 1 ? relative.slice(0, -1).join(" / ") : "",
-        url: githubFile,
-        downloadUrl: githubFile + "?download=1"
+        url: previewUrl,
+        downloadUrl
       });
     });
 
