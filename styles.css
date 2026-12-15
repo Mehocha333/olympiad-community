@@ -150,9 +150,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 .paper-section summary:after{content:"＋";grid-column:2;grid-row:1/3;align-self:center;color:#8fb5cf;font-size:17px;font-weight:400}
 .paper-section[open] summary:after{content:"－"}
 .paper-section-heading{display:block;min-width:0}
-.paper-section-title-line{display:flex;align-items:center;justify-content:flex-start;gap:9px;direction:ltr}
+.paper-section-title-line{display:flex;align-items:center;justify-content:flex-start;gap:10px;direction:ltr}
 .paper-section-title{display:block;font-size:20px;line-height:1.35;color:#e2ebf3;overflow-wrap:anywhere}
-.paper-section-flag{display:inline-block;flex:0 0 auto;direction:ltr;unicode-bidi:isolate;font-size:17px;line-height:1.25;letter-spacing:1px}
+.paper-section-flags{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;flex:0 0 auto;direction:ltr}
+.paper-section-flag{display:block;width:26px;height:18px;flex:0 0 auto;object-fit:cover;border-radius:2px;border:1px solid rgba(180,205,225,.38);box-shadow:0 1px 4px rgba(0,0,0,.24)}
+.paper-section-flag.paper-section-symbol{width:22px;height:22px;object-fit:contain;border:0;border-radius:0;box-shadow:none}
+html[data-theme="light"] .paper-section-flag{border-color:rgba(40,88,112,.36);box-shadow:0 1px 3px rgba(21,62,83,.16)}
+html[data-theme="light"] .paper-section-flag.paper-section-symbol{border:0;box-shadow:none}
 .paper-section-subtitle{display:block;margin-top:4px;color:#829bb1;font-size:9px;line-height:1.45;font-weight:400;letter-spacing:.1em;direction:ltr;text-align:right}
 .paper-count{justify-self:start;grid-column:1;grid-row:2;font-size:11px;color:#8ba2b8;font-weight:400;border-top:1px solid rgba(148,175,199,.24);padding-top:5px;margin-top:3px}
 .paper-file-list{list-style:none;margin:0;padding:0 18px 12px}

@@ -5,15 +5,15 @@
   const TREE_URL = "https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1";
 
   const CATEGORY_NAMES = {
-    "aime arabic": {label:"AIME", flag:"🇺🇸", subtitle:"American Invitational Mathematics Examination"},
-    "amc8 arabic": {label:"AMC 8", flag:"🇺🇸", subtitle:"American Mathematics Competitions"},
-    "amc12 arabic": {label:"AMC 12", flag:"🇺🇸", subtitle:"American Mathematics Competitions"},
-    "baltic way math contest arabic": {label:"Baltic Way", flag:"🇪🇪 🇱🇻 🇱🇹", subtitle:"Baltic Way Mathematical Contest"},
-    "pamo arabic": {label:"PAMO", flag:"🌍", subtitle:"Pan-African Mathematics Olympiad"},
-    "usajmo arabic": {label:"USAJMO", flag:"🇺🇸", subtitle:"USA Junior Mathematical Olympiad"},
-    "bmc": {label:"BMC", flag:"🇪🇪 🇱🇻 🇱🇹", subtitle:"Baltic Mathematical Contest"},
-    "bwmo": {label:"BWMO", flag:"🇪🇪 🇱🇻 🇱🇹", subtitle:"Baltic Way Mathematical Olympiad"},
-    "imo": {label:"IMO", flag:"🌐", subtitle:"International Mathematical Olympiad"}
+    "aime arabic": {label:"AIME", markers:["us"], subtitle:"American Invitational Mathematics Examination"},
+    "amc8 arabic": {label:"AMC 8", markers:["us"], subtitle:"American Mathematics Competitions"},
+    "amc12 arabic": {label:"AMC 12", markers:["us"], subtitle:"American Mathematics Competitions"},
+    "baltic way math contest arabic": {label:"Baltic Way", markers:["ee","lv","lt"], subtitle:"Baltic Way Mathematical Contest"},
+    "pamo arabic": {label:"PAMO", markers:["africa"], subtitle:"Pan-African Mathematics Olympiad"},
+    "usajmo arabic": {label:"USAJMO", markers:["us"], subtitle:"USA Junior Mathematical Olympiad"},
+    "bmc": {label:"BMC", markers:["ee","lv","lt"], subtitle:"Baltic Mathematical Contest"},
+    "bwmo": {label:"BWMO", markers:["ee","lv","lt"], subtitle:"Baltic Way Mathematical Olympiad"},
+    "imo": {label:"IMO", markers:["world"], subtitle:"International Mathematical Olympiad"}
   };
 
   const library = document.getElementById("papers-library");
@@ -29,7 +29,7 @@
     if (CATEGORY_NAMES[key]) return CATEGORY_NAMES[key];
     return {
       label: folder.replace(/\s+ARABIC$/i, "").trim(),
-      flag: "🌐",
+      markers: ["world"],
       subtitle: "Practice papers"
     };
   }
@@ -148,7 +148,7 @@
 
       const files = category.files.filter(file =>
         !term ||
-        (category.label + " " + category.flag + " " + category.subtitle + " " + file.name + " " + file.subtitle + " " + file.subfolder)
+        (category.label + " " + category.subtitle + " " + file.name + " " + file.subtitle + " " + file.subfolder)
           .toLocaleLowerCase()
           .includes(term)
       );
@@ -171,13 +171,32 @@
       title.className = "paper-section-title";
       title.textContent = category.label;
 
-      const flag = document.createElement("span");
-      flag.className = "paper-section-flag";
-      flag.textContent = category.flag;
-      flag.setAttribute("aria-label", "Competition region");
-      flag.setAttribute("role", "img");
+      const markers = document.createElement("span");
+      markers.className = "paper-section-flags";
 
-      titleLine.append(title, flag);
+      const markerLabels = {
+        us: "Flag of the United States",
+        ee: "Flag of Estonia",
+        lv: "Flag of Latvia",
+        lt: "Flag of Lithuania",
+        africa: "Africa",
+        world: "International"
+      };
+
+      (category.markers || ["world"]).forEach(code => {
+        const image = document.createElement("img");
+        image.className = "paper-section-flag" +
+          (code === "africa" || code === "world" ? " paper-section-symbol" : "");
+        image.src = "assets/flags/" + code + ".svg";
+        image.alt = markerLabels[code] || "Competition region";
+        image.title = image.alt;
+        image.width = 30;
+        image.height = 20;
+        image.decoding = "async";
+        markers.append(image);
+      });
+
+      titleLine.append(title, markers);
 
       const subtitle = document.createElement("span");
       subtitle.className = "paper-section-subtitle";
@@ -248,7 +267,7 @@
           folder,
           label: info.label,
           subtitle: info.subtitle,
-          flag: info.flag,
+          markers: info.markers,
           files: files.sort((a, b) =>
             a.name.localeCompare(b.name, undefined, {numeric:true, sensitivity:"base"})
           )
@@ -267,7 +286,7 @@
     competitions.forEach(category => {
       const option = document.createElement("option");
       option.value = category.folder;
-      option.textContent = category.label + " " + category.flag;
+      option.textContent = category.label;
       filter.append(option);
     });
 
