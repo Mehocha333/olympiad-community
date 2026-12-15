@@ -121,7 +121,7 @@
     actions.className = "paper-file-actions";
 
     const open = document.createElement("a");
-    open.href = file.url;
+    open.href = file.viewerUrl;
     open.target = "_blank";
     open.rel = "noopener";
     open.textContent = "فتح";
@@ -224,6 +224,7 @@
         subtitle: pretty.subtitle,
         subfolder: relative.length > 1 ? relative.slice(0, -1).join(" / ") : "",
         url: previewUrl,
+        viewerUrl: "pdf-viewer.html?file=" + encodeURIComponent(entry.path),
         downloadUrl
       });
     });
