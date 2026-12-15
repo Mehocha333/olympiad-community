@@ -342,3 +342,78 @@ h1,h2,h3,p,.header-name,.nav a,.hero-subtitle,.action-button,.portal-card h3,.po
   .network-card h3{font-size:22px}
   .network-card p{font-size:15px}
 }
+
+
+/* Photographic, cold-blue 2Advanced-inspired environments */
+body{position:relative}
+body:after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(5,15,28,.88) 0%,rgba(7,20,35,.78) 52%,rgba(7,20,35,.66) 100%),
+    url("assets/bg-observatory.webp") right 4% center / min(39vw,500px) auto no-repeat;
+  opacity:.27;
+}
+.site-shell{z-index:1}
+.hero{
+  background:
+    linear-gradient(90deg,rgba(5,15,28,.72) 0%,rgba(7,19,33,.38) 47%,rgba(7,19,33,.52) 100%),
+    linear-gradient(0deg,rgba(5,14,26,.42),rgba(5,14,26,.06)),
+    url("assets/bg-architecture.webp") center 48% / cover no-repeat;
+  border-color:#637b96;
+  box-shadow:inset 0 0 0 5px rgba(145,174,201,.045),inset 0 1px 0 rgba(255,255,255,.16),0 18px 42px rgba(0,0,0,.3);
+}
+.hero:before{
+  background:
+    linear-gradient(135deg,transparent 0 62%,rgba(125,171,204,.055) 62.1%,transparent 62.4%),
+    repeating-linear-gradient(0deg,rgba(215,231,245,.022) 0 1px,transparent 1px 4px);
+}
+.page-intro{
+  background:
+    linear-gradient(90deg,rgba(22,44,67,.82),rgba(10,26,44,.93) 42%,rgba(10,26,44,.96)),
+    url("assets/bg-observatory.webp") left 3% center / 210px auto no-repeat;
+  overflow:hidden;
+}
+.network-section{
+  background:
+    linear-gradient(180deg,rgba(48,70,96,.82),rgba(9,24,41,.93)),
+    url("assets/bg-fog-road.webp") center 52% / cover no-repeat;
+  border-color:#6a819b;
+}
+.portal-card{
+  background:
+    linear-gradient(130deg,rgba(32,60,87,.93),rgba(11,28,47,.96) 70%),
+    url("assets/bg-fog-road.webp") center / cover no-repeat;
+}
+.paper-section,.lesson-card{
+  background:
+    linear-gradient(135deg,rgba(26,51,77,.91),rgba(10,26,44,.96)),
+    url("assets/bg-observatory.webp") center / cover no-repeat;
+}
+.site-header{
+  background:
+    linear-gradient(180deg,rgba(53,77,103,.93),rgba(16,35,56,.96) 48%,rgba(9,24,41,.98)),
+    url("assets/bg-architecture.webp") center 28% / cover no-repeat;
+}
+.pdf-viewer-heading{
+  background:
+    linear-gradient(110deg,rgba(27,52,80,.88),rgba(11,27,46,.93)),
+    url("assets/bg-fog-road.webp") center / cover no-repeat;
+}
+@media(max-width:760px){
+  body:after{
+    background:
+      linear-gradient(180deg,rgba(5,15,28,.89),rgba(7,20,35,.80)),
+      url("assets/bg-observatory.webp") center 24% / 250px auto no-repeat;
+    opacity:.23;
+  }
+  .hero{
+    background:
+      linear-gradient(180deg,rgba(5,15,28,.48),rgba(7,19,33,.80)),
+      url("assets/bg-architecture.webp") center / cover no-repeat;
+  }
+  .page-intro{
+    background:
+      linear-gradient(180deg,rgba(22,44,67,.78),rgba(10,26,44,.94)),
+      url("assets/bg-observatory.webp") left center / 125px auto no-repeat;
+  }
+}
