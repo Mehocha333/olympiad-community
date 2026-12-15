@@ -4,6 +4,45 @@
   const REPO = "Mehocha333/olympiad-community";
   const TREE_URL = "https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1";
 
+  const CATEGORY_NAMES = {
+    "aime arabic": {
+      label: "AIME",
+      subtitle: "American Invitational Mathematics Examination"
+    },
+    "amc8 arabic": {
+      label: "AMC 8",
+      subtitle: "American Mathematics Competitions"
+    },
+    "amc12 arabic": {
+      label: "AMC 12",
+      subtitle: "American Mathematics Competitions"
+    },
+    "baltic way math contest arabic": {
+      label: "Baltic Way",
+      subtitle: "Baltic Way Mathematical Contest"
+    },
+    "pamo arabic": {
+      label: "PAMO",
+      subtitle: "Pan African Mathematics Olympiad"
+    },
+    "usajmo arabic": {
+      label: "USAJMO",
+      subtitle: "USA Junior Mathematical Olympiad"
+    },
+    "bmc": {
+      label: "BMC",
+      subtitle: "Baltic Mathematical Contest"
+    },
+    "bwmo": {
+      label: "BWMO",
+      subtitle: "Baltic Way Mathematical Olympiad"
+    },
+    "imo": {
+      label: "IMO",
+      subtitle: "International Mathematical Olympiad"
+    }
+  };
+
   const library = document.getElementById("papers-library");
   const search = document.getElementById("paper-search");
   const filter = document.getElementById("paper-filter");
@@ -12,12 +51,12 @@
 
   let competitions = [];
 
-  function categoryLabel(folder) {
-    return folder
-      .replace(/\s+ARABIC$/i, "")
-      .replace(/^AMC\s*8$/i, "AMC 8")
-      .replace(/^AMC\s*12$/i, "AMC 12")
-      .trim();
+  function categoryInfo(folder) {
+    const normalized = folder.trim().toLowerCase();
+    if (CATEGORY_NAMES[normalized]) return CATEGORY_NAMES[normalized];
+
+    const clean = folder.replace(/\s+ARABIC$/i, "").trim();
+    return { label: clean, subtitle: "Practice papers" };
   }
 
   function prettify(filename) {
@@ -26,6 +65,13 @@
       .replace(/[_-]+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function paperCount(count) {
+    if (count === 1) return "ورقة واحدة";
+    if (count === 2) return "ورقتان";
+    if (count >= 3 && count <= 10) return count + " أوراق";
+    return count + " ورقة";
   }
 
   function fileRow(file) {
@@ -78,7 +124,7 @@
 
       const files = category.files.filter(file =>
         !term ||
-        (category.label + " " + file.name + " " + file.subfolder)
+        (category.label + " " + category.subtitle + " " + file.name + " " + file.subfolder)
           .toLocaleLowerCase()
           .includes(term)
       );
@@ -93,12 +139,21 @@
       const summary = document.createElement("summary");
 
       const heading = document.createElement("span");
-      heading.className = "paper-section-title";
-      heading.textContent = category.label;
+      heading.className = "paper-section-heading";
+
+      const title = document.createElement("span");
+      title.className = "paper-section-title";
+      title.textContent = category.label;
+
+      const subtitle = document.createElement("span");
+      subtitle.className = "paper-section-subtitle";
+      subtitle.textContent = category.subtitle;
+
+      heading.append(title, subtitle);
 
       const count = document.createElement("span");
       count.className = "paper-count";
-      count.textContent = files.length + " ملف";
+      count.textContent = paperCount(files.length);
 
       summary.append(heading, count);
       details.append(summary);
@@ -112,13 +167,13 @@
     });
 
     results.textContent = term || selected !== "all"
-      ? "النتائج: " + visible + " ملف"
-      : "اختر قسمًا لعرض الملفات أو ابحث بالاسم والسنة.";
+      ? "عدد النتائج: " + visible
+      : "اختر مسابقة لعرض أوراقها، أو ابحث باسم الملف أو السنة.";
 
     if (!visible) {
       const message = document.createElement("p");
       message.className = "paper-no-results";
-      message.textContent = "لا توجد ملفات PDF في هذا القسم حتى الآن.";
+      message.textContent = "لا توجد أوراق مطابقة لبحثك.";
       library.append(message);
     }
   }
@@ -153,13 +208,17 @@
     });
 
     competitions = Array.from(groups.entries())
-      .map(([folder, files]) => ({
-        folder,
-        label: categoryLabel(folder),
-        files: files.sort((a, b) =>
-          a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
-        )
-      }))
+      .map(([folder, files]) => {
+        const info = categoryInfo(folder);
+        return {
+          folder,
+          label: info.label,
+          subtitle: info.subtitle,
+          files: files.sort((a, b) =>
+            a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+          )
+        };
+      })
       .sort((a, b) =>
         a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" })
       );
@@ -167,6 +226,7 @@
     totalCount.textContent = competitions.reduce((sum, category) => sum + category.files.length, 0);
 
     filter.replaceChildren();
+
     const all = document.createElement("option");
     all.value = "all";
     all.textContent = "كل المسابقات";
@@ -188,15 +248,10 @@
         headers: { Accept: "application/vnd.github+json" }
       });
 
-      if (!response.ok) {
-        throw new Error("GitHub returned " + response.status);
-      }
+      if (!response.ok) throw new Error("GitHub returned " + response.status);
 
       const tree = await response.json();
-
-      if (tree.truncated) {
-        throw new Error("GitHub returned an incomplete file list.");
-      }
+      if (tree.truncated) throw new Error("GitHub returned an incomplete file list.");
 
       buildLibrary(tree.tree || []);
     } catch (error) {
