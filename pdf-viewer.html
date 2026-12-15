@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Exo+2:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/olympiad-logo-hq.png?v=transparent-20261215">
   <style>
     .pdf-viewer-page{margin:18px 0 38px}
@@ -29,6 +29,11 @@
       .pdf-frame-wrap{height:75vh;min-height:420px}
       .pdf-viewer-title{font-size:16px}
     }
+  
+    /* command console treatment for embedded PDF viewer */
+    .pdf-viewer-heading{background:linear-gradient(110deg,rgba(9,32,54,.95),rgba(3,14,27,.98)),url("assets/bg-fog-road.webp") center/cover no-repeat!important}
+    .pdf-viewer-actions a{font-family:"Orbitron","Rajdhani","Amiri",sans-serif;letter-spacing:.04em}
+    .pdf-frame-wrap{border-color:rgba(84,205,239,.48)!important}
   </style>
 </head>
 <body>
@@ -122,6 +127,7 @@
   });
 })();
 </script>
+<script src="console-ui.js?v=command-console-01"></script>
 <script src="audio.js?v=2advanced-ambient-01"></script>
 </body>
 </html>
