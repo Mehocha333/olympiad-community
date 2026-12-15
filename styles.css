@@ -285,3 +285,26 @@ h1,h2,h3,p,.header-name,.nav a,.hero-subtitle,.action-button,.portal-card h3,.po
   .lesson-card p,.portal-card p{font-size:17px}
   .paper-file-title{font-size:17px}
 }
+
+/* Interactive audio control */
+.audio-toggle{
+  position:fixed;left:22px;bottom:20px;z-index:9999;
+  display:flex;align-items:center;gap:10px;min-height:43px;
+  padding:8px 13px;border:1px solid rgba(133,176,207,.55);
+  background:linear-gradient(180deg,rgba(30,57,82,.97),rgba(7,20,35,.98));
+  color:#dbe8f1;box-shadow:0 7px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);
+  cursor:pointer;direction:ltr;backdrop-filter:blur(10px);
+  font:12px/1.2 Arial,sans-serif;letter-spacing:.08em;
+  transition:transform .18s,border-color .18s,background .18s;
+}
+.audio-toggle:hover{transform:translateY(-2px);border-color:#9bd4eb;background:linear-gradient(180deg,#294b69,#0d2239)}
+.audio-toggle:focus-visible{outline:2px solid #9bd4eb;outline-offset:3px}
+.audio-toggle:disabled{opacity:.65;cursor:not-allowed}
+.audio-led{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#61788c;box-shadow:0 0 0 3px rgba(97,120,140,.12)}
+.audio-toggle.is-on .audio-led{background:#82e2c4;box-shadow:0 0 9px #82e2c4,0 0 0 3px rgba(130,226,196,.13);animation:audio-led-pulse 1.8s ease-in-out infinite}
+.audio-label{font-family:"Amiri",Georgia,serif;font-size:15px;letter-spacing:0;direction:rtl}
+.audio-meta{padding-left:9px;border-left:1px solid rgba(151,183,207,.3);font-size:8px;color:#8ea9bf}
+.audio-toggle.is-on .audio-meta{color:#9de7d0}
+@keyframes audio-led-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:760px){.audio-toggle{left:12px;bottom:12px;min-height:40px;padding:7px 10px;gap:8px}.audio-label{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.audio-toggle,.audio-led{animation:none;transition:none}}
