@@ -1067,3 +1067,30 @@ html[data-theme="light"] .terminal-row{text-shadow:0 0 5px rgba(0,110,140,.25)}
   .terminal-row.is-live{animation:terminal-pop 1.1s ease-out both;clip-path:none}
   .terminal-row.is-glitch{animation:none;filter:none;text-shadow:0 0 5px currentColor}
 }
+
+/* TeX / LaTeX math rendering */
+mjx-container{
+  color:inherit;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+mjx-container[display="true"]{
+  display:block;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin:.9rem auto;
+  padding:.2rem 0;
+  text-align:center;
+}
+mjx-container[display="false"]{
+  display:inline-block;
+  max-width:100%;
+  vertical-align:middle;
+}
+@media(max-width:600px){
+  mjx-container[display="true"]{
+    font-size:94%;
+    margin:.7rem auto;
+  }
+}
