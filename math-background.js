@@ -259,7 +259,8 @@
         x: placement.x,
         y: placement.y,
         width: placement.width,
-        height: placement.height
+        height: placement.height,
+        expiresAt: Date.now() + life + 40
       };
       state.active.push(entry);
 
@@ -321,8 +322,8 @@
     };
 
     if ("ResizeObserver" in window) {
-      const observer = new ResizeObserver(refreshBounds);
-      observer.observe(host);
+      state.resizeObserver = new ResizeObserver(refreshBounds);
+      state.resizeObserver.observe(host);
     } else {
       window.addEventListener("resize", refreshBounds, {passive: true});
     }
