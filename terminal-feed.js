@@ -40,8 +40,7 @@
       const calm = reduced.matches;
       row.classList.remove("is-live","is-flash","is-glitch");
       row.textContent = messages[(Math.random() * messages.length) | 0];
-      void row.offsetWidth;
-      row.classList.add("is-live");
+      window.requestAnimationFrame(() => row.classList.add("is-live"));
       if (Math.random() < (calm ? .012 : .075)) {
         row.classList.add("is-glitch");
       } else if (Math.random() < .22) {
