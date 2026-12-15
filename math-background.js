@@ -254,6 +254,7 @@
       const layer = state.layers[depth.name];
       layer.appendChild(node);
 
+      const life = parseFloat(node.style.getPropertyValue("--math-life"));
       const entry = {
         node,
         x: placement.x,
@@ -263,8 +264,6 @@
         expiresAt: Date.now() + life + 40
       };
       state.active.push(entry);
-
-      const life = parseFloat(node.style.getPropertyValue("--math-life"));
       window.setTimeout(() => {
         node.remove();
         const index = state.active.indexOf(entry);
@@ -277,8 +276,11 @@
   function schedule(state, delay) {
     const range = intervalFor(state.config);
     window.setTimeout(() => {
-      spawn(state);
-      schedule(state);
+      try {
+        spawn(state);
+      } finally {
+        schedule(state);
+      }
     }, delay == null ? random(range[0], range[1]) : delay);
   }
 
