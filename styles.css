@@ -213,3 +213,84 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Amiri Arabic typography */
+@font-face{
+  font-family:"Amiri";
+  src:url("assets/fonts/Amiri-Regular.woff2") format("woff2");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Amiri";
+  src:url("assets/fonts/Amiri-Bold.woff2") format("woff2");
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+}
+html,body{font-family:"Amiri",Georgia,"Times New Roman",serif;font-size:18px;line-height:1.85;font-synthesis:none}
+body{font-weight:400}
+h1,h2,h3,.header-name,.nav a,.hero-subtitle,.action-button,.portal-card p,.portal-link,
+.page-intro>p:last-child,.paper-tools input,.paper-tools select,.paper-results,
+.paper-section-title,.paper-count,.paper-file-title,.paper-file-subtitle,
+.paper-file-actions a,.lesson-card h2,.lesson-card p,.coming-soon,
+.pdf-viewer-title,.pdf-viewer-actions a,.pdf-viewer-fallback{
+  font-family:"Amiri",Georgia,"Times New Roman",serif;
+}
+.header-name{font-size:19px;line-height:1.5}
+.nav a{font-size:16px;line-height:1.45}
+.hero h1{font-size:clamp(58px,7vw,88px);line-height:1.32;letter-spacing:0}
+.hero-subtitle{font-size:clamp(19px,2.2vw,24px);line-height:1.85;max-width:520px}
+.action-button{font-size:17px;line-height:1.5}
+.section-heading h2{font-size:32px;line-height:1.35}
+.section-note{font-size:11px}
+.portal-card h3{font-family:"Amiri",Georgia,serif;font-size:29px;line-height:1.35;margin-top:16px}
+.portal-card p{font-size:17px;line-height:1.8;max-width:450px}
+.portal-link{font-size:15px}
+.page-intro h1{font-family:"Amiri",Georgia,serif;font-size:clamp(45px,5.4vw,60px);line-height:1.3;letter-spacing:0}
+.page-intro>p:last-child{font-size:18px;line-height:1.8}
+.page-intro strong{font-size:23px}
+.paper-tools input,.paper-tools select{font-size:17px}
+.paper-results{font-size:15px;letter-spacing:0;line-height:1.6}
+.paper-section-title{font-size:25px;line-height:1.45}
+.paper-section-subtitle{font-size:10px}
+.paper-count{font-size:15px;line-height:1.5}
+.paper-file-title{font-size:18px;line-height:1.55}
+.paper-file-subtitle{font-size:14px;line-height:1.65}
+.paper-file-meta{font-size:12px}
+.paper-file-actions{font-family:"Amiri",Georgia,serif;font-size:15px}
+.paper-file-actions a{font-size:15px}
+.lesson-card h2{font-size:29px;line-height:1.4}
+.lesson-card p{font-size:18px;line-height:1.85}
+.coming-soon{font-size:14px}
+.site-footer{font-family:"Amiri",Georgia,serif;font-size:13px;letter-spacing:0}
+.site-footer span:first-child{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.12em}
+
+/* One shared, full-resolution logo with its original alpha transparency */
+.brand.brand-image{
+  width:104px;height:68px;padding:0;
+  background:transparent;border:0;box-shadow:none;
+}
+.brand-image img{
+  width:100%;height:100%;object-fit:contain;
+  mix-blend-mode:normal;filter:none;
+}
+.visual-center{
+  width:min(360px,86%);aspect-ratio:2048 / 1309;
+  background:transparent;border:0;box-shadow:none;
+  transform:none;animation:none;
+}
+.visual-center img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 10px 24px rgba(0,0,0,.22));
+}
+@media(max-width:760px){
+  .brand.brand-image{width:78px;height:54px}
+  .visual-center{width:min(280px,82%)}
+  .hero h1{font-size:clamp(52px,13vw,70px)}
+  .header-name{font-size:17px}
+  .portal-card h3,.lesson-card h2{font-size:27px}
+  .lesson-card p,.portal-card p{font-size:17px}
+  .paper-file-title{font-size:17px}
+}
