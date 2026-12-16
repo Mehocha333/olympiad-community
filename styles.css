@@ -1,5 +1,5 @@
 /* Olympiad Community — minimal stylesheet */
-:root{--bg:#000;--panel:#090909;--panel-2:#111;--text:#ccc;--muted:#999;--line:#343434;--accent:#1683ad;--accent-bright:#43bce9;--link:#59c6f2;--width:1380px;color-scheme:dark}
+:root{--bg:#000;--panel:#090909;--panel-2:#111;--text:#ccc;--muted:#999;--line:#343434;--accent:#1683ad;--accent-bright:#43bce9;--link:#59c6f2;--width:1380px;--site-font:Arial,Tahoma,sans-serif;color-scheme:dark}
 :root[data-palette="emerald"]{--accent:#147b59;--accent-bright:#45c995;--link:#63d7a9}
 :root[data-palette="violet"]{--accent:#6650a7;--accent-bright:#a68bed;--link:#bca6ff}
 :root[data-palette="rose"]{--accent:#9b456a;--accent-bright:#e78db2;--link:#f3a8c6}
@@ -8,7 +8,7 @@
 :root[data-theme="light"]{--bg:#f4f4f2;--panel:#fff;--panel-2:#eaeaea;--text:#252525;--muted:#666;--line:#ccc;color-scheme:light}
 *{box-sizing:border-box}
 html{min-height:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.65 Arial,Tahoma,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.65 var(--site-font)}
 a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
 a:hover{color:var(--accent-bright)}
 button,input,select{font:inherit}
@@ -112,3 +112,40 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent}
  .site-footer{padding-inline:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palette-choice{transition:none}}
+
+
+/* Square theme controls */
+:root[data-font="tahoma"]{--site-font:Tahoma,Arial,sans-serif}
+:root[data-font="georgia"]{--site-font:Georgia,"Times New Roman",Tahoma,serif}
+:root[data-font="verdana"]{--site-font:Verdana,Tahoma,sans-serif}
+:root[data-font="trebuchet"]{--site-font:"Trebuchet MS",Tahoma,sans-serif}
+:root[data-font="mono"]{--site-font:"Courier New",monospace}
+.nav-tools{gap:12px;flex-wrap:wrap}
+.control-group{display:flex;align-items:center;gap:5px}
+.control-label{color:rgba(255,255,255,.78);font:10px/1 Arial,sans-serif;letter-spacing:.09em}
+.palette-choice{
+  display:block;width:18px;height:18px;flex:0 0 18px;padding:0;
+  border:1px solid rgba(255,255,255,.72);border-radius:0;
+  background:var(--swatch);cursor:pointer;
+  box-shadow:0 0 0 1px rgba(0,0,0,.22);
+  transition:transform .12s,outline-color .12s,box-shadow .12s;
+}
+.palette-choice:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #fff}
+.palette-choice[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+.font-controls{display:flex;align-items:center;gap:4px}
+.font-choice{
+  display:grid;place-items:center;width:27px;height:24px;flex:0 0 27px;padding:0;
+  border:1px solid rgba(255,255,255,.48);border-radius:0;
+  background:rgba(0,0,0,.18);color:#fff;
+  font-size:13px;line-height:1;cursor:pointer;
+  transition:background .12s,border-color .12s,transform .12s;
+}
+.font-choice:hover{border-color:#fff;background:rgba(255,255,255,.13);transform:translateY(-1px)}
+.font-choice[aria-pressed="true"]{border-color:#fff;background:rgba(255,255,255,.2);outline:1px solid #fff;outline-offset:1px}
+:root[data-theme="light"] .control-label{color:#fff}
+@media(max-width:760px){
+ .nav-tools{gap:10px;flex-wrap:wrap}
+ .control-group{gap:6px}
+ .palette-choice{width:20px;height:20px;flex-basis:20px}
+ .font-choice{width:29px;height:26px;flex-basis:29px}
+}
