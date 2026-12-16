@@ -1110,13 +1110,13 @@ body::-webkit-scrollbar-corner,
 html[data-theme="light"] {
   scrollbar-color: #289bc2 #d7eaf0;
 }
-html[data-theme="light"] html::-webkit-scrollbar-track,
+html[data-theme="light"]::-webkit-scrollbar-track,
 html[data-theme="light"] body::-webkit-scrollbar-track,
 html[data-theme="light"] *::-webkit-scrollbar-track {
   background: linear-gradient(90deg, #d3e7ef, #eaf5f8 50%, #d3e7ef);
   border-left-color: rgba(49,119,148,.14);
 }
-html[data-theme="light"] html::-webkit-scrollbar-thumb,
+html[data-theme="light"]::-webkit-scrollbar-thumb,
 html[data-theme="light"] body::-webkit-scrollbar-thumb,
 html[data-theme="light"] *::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #fff, #96e0f3 45%, #258bb5);
