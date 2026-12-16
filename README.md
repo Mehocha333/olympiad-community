@@ -31,9 +31,11 @@
 ملاحظة: لا تضع ملف ZIP نفسه داخل `papers/`؛ ارفع ملفات PDF فقط.
 
 
-## Custom cursor attribution
 
-The animated Hachiware cursor artwork is by **PandoraBonf**:
-https://www.rw-designer.com/cursor-set/hachiware
+## Custom cursor
 
-The supplied cursor pack states a **Creative Commons Attribution–NonCommercial (CC BY-NC)** licence. The Windows ANI animations were converted to APNG for browser use. Commercial use is not permitted under the supplied licence. See `assets/cursors/ATTRIBUTION.txt`.
+The site uses the **Glow White** cursor from the cursor pack listed on RW-Designer as by **Creactor Cursor 0.2**.
+
+Source: https://www.rw-designer.com/cursor-set/glow-white
+
+The supplied pack and its source listing state that it is released to the **Public Domain**. The original cursor is converted from CUR to a transparent PNG for browser compatibility; its 4×2 pointer hotspot is retained.
