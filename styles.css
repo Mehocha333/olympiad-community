@@ -1371,14 +1371,16 @@ html[data-theme="light"] .scroll-ruler__marker:after{background:#f2fdff;box-shad
 
 
 
-/* Glow White native custom cursor */
-html,body,body *{
-  cursor:url("assets/cursors/glow-white.png") 4 2, auto;
-}
-a,button,summary,select,label,[role="button"],[role="link"]{
-  cursor:url("assets/cursors/glow-white.png") 4 2, pointer;
-}
-input[type="text"],input[type="search"],input[type="email"],input[type="url"],
-input[type="password"],input[type="number"],textarea,[contenteditable="true"]{
-  cursor:text;
-}
+
+/* Glow White cursor family */
+html,body,body *{cursor:url("assets/cursors/glow-white.png") 4 2,auto}
+a,button,summary,select,label,[role="button"],[role="link"]{cursor:url("assets/cursors/glow-white.png") 4 2,pointer}
+input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="password"],input[type="number"],textarea,[contenteditable="true"]{cursor:text}
+[style*="resize: vertical"],textarea{cursor:url("assets/cursors/glow-white-9.png") 15 15,ns-resize}
+[style*="resize: horizontal"]{cursor:url("assets/cursors/glow-white-10.png") 15 15,ew-resize}
+[style*="resize: both"]{cursor:url("assets/cursors/glow-white-11.png") 15 15,nwse-resize}
+[style*="resize: diagonal"]{cursor:url("assets/cursors/glow-white-12.png") 16 15,nesw-resize}
+[draggable="true"],[data-cursor="move"],.is-draggable{cursor:url("assets/cursors/glow-white-13.png") 15 15,move}
+[data-cursor="alternate"],[data-cursor="copy"],[data-copy],.copy-button{cursor:url("assets/cursors/glow-white-15.png") 4 2,copy}
+[data-cursor="location"],[data-location],a[href^="geo:"],a[href*="maps.google"],a[href*="openstreetmap"]{cursor:url("assets/cursors/glow-white-16.png") 4 2,pointer}
+[data-cursor="person"],[data-person],a[href*="discord.com/users/"],a[href*="github.com/"]{cursor:url("assets/cursors/glow-white-17.png") 4 2,pointer}
