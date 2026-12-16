@@ -1389,31 +1389,3 @@ input[type="text"],input[type="search"],input[type="email"],input[type="url"],in
 /* 3D mouse-tilt cards (tilt-effect.js) */
 .tilt-glare{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),rgba(105,196,228,.18),transparent 62%)}
 
-
-/* Give the viewport 3D depth */
-body {
-  perspective: 1000px;
-  overflow-x: hidden;
-  min-height: 100vh;
-  margin: 0;
-}
-
-/* Tilt every direct child of the body, or use a main wrapper */
-body > * {
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.15s ease-out;
-  will-change: transform;
-}
-
-/* Optional: Make inner elements pop out in 3D space */
-h1, h2, p, button, img, .card {
-  transform: translateZ(25px);
-}
-
-/* Disable tilt on mobile/touchscreens where there is no mouse */
-@media (hover: none), (pointer: coarse) {
-  body > * {
-    transform: none !important;
-  }
-}
