@@ -1216,3 +1216,39 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
     will-change: auto;
   }
 }
+
+
+/* MOUSE-SYNCED 3D TILT */
+.site-shell {
+  perspective: 1500px;
+  perspective-origin: 50% 38%;
+}
+body {
+  perspective: 1700px;
+  perspective-origin: 50% 45%;
+}
+.pointer-reactive {
+  transform-style: preserve-3d;
+  rotate: var(--pointer-tilt-axis, 0 0 1) var(--pointer-tilt-angle, 0deg);
+  transition:
+    rotate .34s cubic-bezier(.2,.7,.2,1),
+    translate .26s cubic-bezier(.2,.7,.2,1),
+    scale .26s cubic-bezier(.2,.7,.2,1);
+  will-change: rotate, translate;
+}
+.pointer-reactive.is-pointer-active {
+  --pointer-scale: 1.003;
+}
+.hero-visual .visual-center {
+  transform-style: preserve-3d;
+  transition: translate .28s cubic-bezier(.2,.7,.2,1), rotate .34s cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer-reactive {
+    rotate: none !important;
+    transform-style: flat;
+  }
+  .hero-visual .visual-center {
+    rotate: none !important;
+  }
+}
