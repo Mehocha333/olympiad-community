@@ -1384,3 +1384,7 @@ input[type="text"],input[type="search"],input[type="email"],input[type="url"],in
 [data-cursor="alternate"],[data-cursor="copy"],[data-copy],.copy-button{cursor:url("assets/cursors/glow-white-15.png") 4 2,copy}
 [data-cursor="location"],[data-location],a[href^="geo:"],a[href*="maps.google"],a[href*="openstreetmap"]{cursor:url("assets/cursors/glow-white-16.png") 4 2,pointer}
 [data-cursor="person"],[data-person],a[href*="discord.com/users/"],a[href*="github.com/"]{cursor:url("assets/cursors/glow-white-17.png") 4 2,pointer}
+
+
+/* 3D mouse-tilt cards (tilt-effect.js) */
+.tilt-glare{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),rgba(105,196,228,.18),transparent 62%)}
