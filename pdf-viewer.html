@@ -20,8 +20,8 @@
 </header>
 <nav class="top-nav" aria-label="التنقل الرئيسي">
 <div class="top-links">
-<a href="index.html" >الرئيسية</a>
-<a href="lessons.html" >الدروس</a>
+<a href="index.html">الرئيسية</a>
+<a href="lessons.html">الدروس</a>
 <a href="papers.html" aria-current="page">أوراق تدريبية</a>
 <a href="index.html#community">المجتمع</a>
 </div>
@@ -39,7 +39,7 @@
 <a href="papers.html#papers-library">جميع المسابقات</a>
 <a href="index.html#community">مجتمع الأولمبياد</a>
 </aside>
-<main class="content ">
+<main class="content">
 <section class="pdf-viewer-page">
 <div class="pdf-viewer-heading">
 <div><span class="pdf-viewer-kicker">معاينة ملف PDF</span><h1 class="pdf-viewer-title" id="pdf-title">معاينة الورقة</h1></div>
@@ -53,17 +53,15 @@
 <iframe id="pdf-frame" class="pdf-frame" title="معاينة ملف PDF" src="about:blank"></iframe>
 <div id="pdf-fallback" class="pdf-viewer-fallback" hidden>تعذّر عرض الملف داخل هذه الصفحة. استخدم زر فتح الملف أو التحميل.</div>
 </div>
-</section></main>
+</section>
+</main>
 </div>
 <footer class="site-footer">
 <span>الأولمبياد الرياضي · Mathematics Archive</span>
 <a href="papers.html">مكتبة أوراق المسابقات</a>
 </footer>
 </div>
-<script src="palette.js?v=suckless-minimal-01"></script>
-<script src="theme.js?v=suckless-minimal-01"></script>
-</body>
-</html><script>
+<script>
 (() => {
 const params=new URLSearchParams(location.search),path=params.get("file")||"",parts=path.split("/");
 const valid=path.startsWith("papers/")&&path.toLowerCase().endsWith(".pdf")&&parts.every(p=>p&&p!=="."&&p!=="..");
@@ -77,4 +75,8 @@ m=name.match(/^amc12\s*(\d{4})\s*([ab])$/i);if(m)name="AMC 12 · "+m[1]+m[2].toU
 title.textContent=name;document.title=name+" — الأولمبياد الرياضي";frame.src=url;open.href=url;
 download.href="https://github.com/Mehocha333/olympiad-community/raw/refs/heads/main/"+encoded+"?download=1";
 })();
-</script><script src="palette.js?v=suckless-minimal-01"></script><script src="theme.js?v=suckless-minimal-01"></script></body></html>
+</script>
+<script src="palette.js?v=suckless-minimal-01"></script>
+<script src="theme.js?v=suckless-minimal-01"></script>
+</body>
+</html>
