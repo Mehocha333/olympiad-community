@@ -317,18 +317,6 @@
 })();
 
 (() => {
-  // 1. Add animated HUD corner ticks to main console frames
-  const hudTargets = document.querySelectorAll(".site-header, .hero, .page-intro, .network-section");
-  hudTargets.forEach((el) => {
-    if (el.querySelector(".hud-corner")) return;
-    ["hud-tl", "hud-tr", "hud-bl", "hud-br"].forEach((pos) => {
-      const tick = document.createElement("span");
-      tick.className = `hud-corner ${pos}`;
-      tick.setAttribute("aria-hidden", "true");
-      el.appendChild(tick);
-    });
-  });
-
   // 2. 2Advanced-style subtle UI hover/click micro-chirps (syncs with .audio-toggle.is-on)
   let sfxCtx = null;
   let lastHoverEl = null;
