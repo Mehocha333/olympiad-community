@@ -8,14 +8,14 @@
   function readTheme() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === "light" || saved === "dark" ? saved : "dark";
+      return saved === "dark" ? "dark" : "light";
     } catch (_) {
       return "dark";
     }
   }
 
   function applyTheme(theme, persist) {
-    const next = theme === "light" ? "light" : "dark";
+    const next = theme === "dark" ? "dark" : "light";
     root.dataset.theme = next;
     root.style.colorScheme = next;
     if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#eaf2f7" : "#030914");

@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f4f4f0">
   <script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(_){document.documentElement.dataset.theme="light"}</script>
+  <script>try{const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p}catch(_){}</script>
   <meta name="description" content="دروس وأوراق تدريبية للاستعداد لمسابقات الرياضيات AMC 8 وAMC 12 وAIME.">
   <title>الأولمبياد الرياضي — Mathematics Archive</title>
-  <link rel="stylesheet" href="styles.css?v=suckless-minimal-02">
+  <link rel="stylesheet" href="styles.css?v=layout-repair-01">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/olympiad-logo-hq.png?v=transparent-20261215">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
 </head>
@@ -121,7 +122,8 @@
   </div>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-<script src="theme.js?v=theme-switch-01"></script>
-<script src="audio.js?v=layout-edges-fix-01"></script>
+<script src="palette.js?v=palette-repair-01"></script>
+<script src="theme.js?v=layout-repair-01"></script>
+<script src="audio.js?v=layout-repair-01"></script>
 </body>
 </html>
