@@ -1063,3 +1063,156 @@ html[data-theme="light"] .math-float.is-focus{color:#075779;text-shadow:0 0 10px
   @keyframes math-flash{0%,100%{filter:brightness(1)}40%{filter:brightness(1.07)}}
 }
 
+
+
+/* ==========================================================
+   POINTER INTERACTION + CUSTOM SCROLLBAR
+   ========================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #39a9d2 #071728;
+}
+body { overscroll-behavior-y: contain; }
+body::-webkit-scrollbar,
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+body::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, #071525, #10263c 48%, #08182a);
+  border-left: 1px solid rgba(116,185,211,.16);
+}
+body::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  min-height: 42px;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #b8f2ff 0%, #56c7e8 34%, #258db9 72%, #17658f 100%);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 0 7px rgba(67,199,239,.28);
+}
+body::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e4fbff 0%, #83e2fa 36%, #36abd6 75%, #187ba9 100%);
+  background-clip: padding-box;
+}
+body::-webkit-scrollbar-thumb:active,
+html::-webkit-scrollbar-thumb:active,
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #6bd4f2, #176d9a);
+  background-clip: padding-box;
+}
+body::-webkit-scrollbar-corner,
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner { background: #071728; }
+body::-webkit-scrollbar-button,
+html::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+html[data-theme="light"] {
+  scrollbar-color: #289bc2 #d2e6ee;
+}
+html[data-theme="light"] body::-webkit-scrollbar-track,
+html[data-theme="light"] *::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, #d5e8ef, #eaf5f8 48%, #d2e6ee);
+  border-left-color: rgba(49,119,148,.15);
+}
+html[data-theme="light"] body::-webkit-scrollbar-thumb,
+html[data-theme="light"] *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fff 0%, #9ce2f4 34%, #43acd0 72%, #197da9 100%);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.95), 0 0 5px rgba(43,151,190,.2);
+}
+html[data-theme="light"] body::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fff, #b9f0fb 40%, #249dca);
+  background-clip: padding-box;
+}
+html[data-theme="light"] body::-webkit-scrollbar-corner,
+html[data-theme="light"] *::-webkit-scrollbar-corner { background: #d5e8ef; }
+
+/* Mouse-following light bloom, kept below the content. */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 390px;
+  height: 390px;
+  margin: -195px 0 0 -195px;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70,205,245,.13) 0%, rgba(44,155,205,.07) 34%, transparent 70%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  transition: opacity .24s ease;
+}
+.cursor-aura.is-visible { opacity: 1; }
+html[data-theme="light"] .cursor-aura {
+  background: radial-gradient(circle, rgba(28,157,198,.12) 0%, rgba(57,172,204,.055) 38%, transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+/* Panels and cards gently follow the pointer without fighting their hover transforms. */
+.pointer-reactive {
+  translate: var(--pointer-shift-x, 0px) var(--pointer-shift-y, 0px);
+  scale: var(--pointer-scale, 1);
+  transition: translate .26s cubic-bezier(.2,.7,.2,1), scale .26s cubic-bezier(.2,.7,.2,1);
+  will-change: translate;
+}
+.pointer-reactive.is-pointer-active {
+  --pointer-scale: 1.003;
+}
+.hero-visual .visual-center {
+  translate: var(--hero-logo-shift-x, 0px) var(--hero-logo-shift-y, 0px);
+  transition: translate .28s cubic-bezier(.2,.7,.2,1);
+}
+.pointer-reactive:focus-within {
+  border-color: var(--accent);
+}
+:where(a,button,summary,input,select):focus-visible {
+  outline: 2px solid #75dcf5;
+  outline-offset: 3px;
+}
+html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
+  outline-color: #147fa7;
+}
+
+/* Smooth transitions for the main interactive surfaces. */
+.nav a,
+.action-button,
+.network-link,
+.paper-file-actions a,
+.paper-section summary,
+.audio-toggle,
+.theme-toggle {
+  transition-duration: .24s;
+  transition-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  .portal-card:hover,
+  .lesson-card:hover,
+  .network-card:hover,
+  .paper-section:hover {
+    filter: brightness(1.045);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor-aura { display: none !important; }
+  .pointer-reactive,
+  .hero-visual .visual-center {
+    translate: none !important;
+    scale: 1 !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
