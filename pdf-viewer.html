@@ -1,137 +1,82 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f4f0">
-  <script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(_){document.documentElement.dataset.theme="light"}</script>
-  <script>try{const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p}catch(_){}</script>
-  <title>عارض أوراق المسابقات — الأولمبياد الرياضي</title>
-  <link rel="stylesheet" href="styles.css?v=layout-repair-01">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/olympiad-logo-hq.png?v=transparent-20261215">
-  <style>
-    :root{color-scheme:light dark}
-    .pdf-viewer-heading{background:transparent!important;border-color:#888}
-    .pdf-viewer-actions a{font-family:ui-monospace,monospace;letter-spacing:0}
-    .pdf-frame-wrap{border-color:#888!important;box-shadow:none!important}
-.pdf-viewer-page{margin:18px 0 38px}
-    .pdf-viewer-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;border:1px solid #506a84;border-bottom:0;background:linear-gradient(110deg,#1b3450,#0b1b2e)}
-    .pdf-viewer-title-wrap{min-width:0}
-    .pdf-viewer-kicker{display:block;color:#8eb6cf;font:9px/1.5 Arial,sans-serif;letter-spacing:.16em;direction:ltr;text-align:right}
-    .pdf-viewer-title{margin:5px 0 0;color:#e2ebf3;font-size:18px;overflow-wrap:anywhere}
-    .pdf-viewer-actions{display:flex;gap:8px;flex:0 0 auto}
-    .pdf-viewer-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 12px;border:1px solid rgba(139,169,195,.45);color:#c6d6e3;background:rgba(65,96,124,.18);font-size:12px}
-    .pdf-viewer-actions a:hover{background:#a7c9dc;color:#071624}
-    .pdf-frame-wrap{height:min(78vh,1050px);min-height:520px;border:1px solid #506a84;background:#182c42;box-shadow:inset 0 0 0 5px rgba(146,174,199,.035)}
-    .pdf-frame{width:100%;height:100%;display:block;border:0;background:#fff}
-    .pdf-viewer-fallback{padding:16px;text-align:center;color:#9bb0c3;font-size:13px}
-    @media(max-width:650px){
-      .pdf-viewer-heading{align-items:flex-start;flex-direction:column}
-      .pdf-viewer-actions{width:100%}
-      .pdf-viewer-actions a{flex:1}
-      .pdf-frame-wrap{height:75vh;min-height:420px}
-      .pdf-viewer-title{font-size:16px}
-    }
-  
-</style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p}catch(_){document.documentElement.dataset.theme="dark"}</script>
+<title>عارض الأوراق — الأولمبياد الرياضي</title>
+<link rel="stylesheet" href="styles.css?v=suckless-minimal-01">
+<link rel="icon" type="image/png" href="assets/olympiad-logo-hq.png">
 </head>
 <body>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand brand-image" href="index.html" aria-label="الرئيسية">
-        <img src="assets/olympiad-logo-hq.png?v=transparent-20261215" alt="شعار الأولمبياد الرياضي">
-      </a>
-      <div class="header-id">
-        <span class="header-kicker">MATH OLYMPIAD / PDF VIEWER</span>
-        <span class="header-name">مركز موارد الأولمبياد الرياضي</span>
-      </div>
-      <nav class="nav" aria-label="التنقل الرئيسي">
-        <a href="index.html"><span class="nav-index">01</span>الرئيسية</a>
-        <a href="lessons.html"><span class="nav-index">02</span>الدروس</a>
-        <a href="papers.html" aria-current="page"><span class="nav-index">03</span>أوراق تدريبية</a>
-      </nav>
-    </header>
-    <main class="pdf-viewer-page">
-      <section class="pdf-viewer-heading">
-        <div class="pdf-viewer-title-wrap">
-          <span class="pdf-viewer-kicker">DOCUMENT PREVIEW / PDF</span>
-          <h1 class="pdf-viewer-title" id="pdf-title">معاينة الورقة</h1>
-        </div>
-        <div class="pdf-viewer-actions">
-          <a id="pdf-open-new" href="#" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a>
-          <a id="pdf-download" href="#" download>تحميل ↓</a>
-          <a href="papers.html">← العودة للأوراق</a>
-        </div>
-      </section>
-      <div class="pdf-frame-wrap">
-        <iframe id="pdf-frame" class="pdf-frame" title="معاينة ملف PDF" src="about:blank"></iframe>
-        <div id="pdf-fallback" class="pdf-viewer-fallback" hidden>
-          تعذّر عرض الملف داخل هذه الصفحة. استخدم زر «فتح في تبويب جديد» أو «تحميل».
-        </div>
-      </div>
-    </main>
-    <footer class="site-footer">
-      <span>OLYMPIAD MATHEMATICS RESOURCE CENTER</span>
-      <span>معًا نحو التميز في الرياضيات <b>◈</b></span>
-      <a class="cursor-credit" href="https://www.rw-designer.com/cursor-set/glow-white" target="_blank" rel="noopener noreferrer">Glow White cursor set · Creactor Cursor 0.2 · Public Domain</a>
+<div class="site-shell">
+<header class="site-header">
+<a class="brand" href="index.html">
+<img src="assets/olympiad-logo-hq.png" alt="">
+<span><strong>الأولمبياد الرياضي</strong><small>مركز موارد الأولمبياد الرياضي</small></span>
+</a>
+<p class="tagline">موارد عربية لمسابقات الرياضيات</p>
+</header>
+<nav class="top-nav" aria-label="التنقل الرئيسي">
+<div class="top-links">
+<a href="index.html">الرئيسية</a>
+<a href="lessons.html">الدروس</a>
+<a href="papers.html" aria-current="page">أوراق تدريبية</a>
+<a href="index.html#community">المجتمع</a>
+</div>
+<div class="nav-tools" aria-label="إعدادات المظهر"></div>
+</nav>
+<div class="page-layout">
+<aside class="side-nav" aria-label="روابط سريعة">
+<h2>الأقسام</h2>
+<a href="index.html">الرئيسية</a>
+<a href="lessons.html">فروع الرياضيات</a>
+<a href="papers.html">مكتبة الأوراق</a>
+<hr>
+<h2>اختصارات</h2>
+<a href="papers.html#paper-search">البحث عن ورقة</a>
+<a href="papers.html#papers-library">جميع المسابقات</a>
+<a href="index.html#community">مجتمع الأولمبياد</a>
+</aside>
+<main class="content">
+<section class="pdf-viewer-page">
+<div class="pdf-viewer-heading">
+<div><span class="pdf-viewer-kicker">معاينة ملف PDF</span><h1 class="pdf-viewer-title" id="pdf-title">معاينة الورقة</h1></div>
+<div class="pdf-viewer-actions">
+<a id="pdf-open-new" href="#" target="_blank" rel="noopener">فتح في تبويب جديد</a>
+<a id="pdf-download" href="#" download>تحميل الملف</a>
+<a href="papers.html">العودة إلى الأوراق</a>
+</div>
+</div>
+<div class="pdf-frame-wrap">
+<iframe id="pdf-frame" class="pdf-frame" title="معاينة ملف PDF" src="about:blank"></iframe>
+<div id="pdf-fallback" class="pdf-viewer-fallback" hidden>تعذّر عرض الملف داخل هذه الصفحة. استخدم زر فتح الملف أو التحميل.</div>
+</div>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<span>الأولمبياد الرياضي · Mathematics Archive</span>
+<a href="papers.html">مكتبة أوراق المسابقات</a>
 </footer>
-  </div>
+</div>
 <script>
 (() => {
-  const REPO = "Mehocha333/olympiad-community";
-  const params = new URLSearchParams(window.location.search);
-  const path = params.get("file") || "";
-  const safeParts = path.split("/");
-  const valid = path.startsWith("papers/") &&
-    path.toLowerCase().endsWith(".pdf") &&
-    safeParts.every(part => part && part !== "." && part !== "..");
-
-  const title = document.getElementById("pdf-title");
-  const frame = document.getElementById("pdf-frame");
-  const fallback = document.getElementById("pdf-fallback");
-  const openNew = document.getElementById("pdf-open-new");
-  const download = document.getElementById("pdf-download");
-
-  if (!valid) {
-    title.textContent = "ملف غير صالح";
-    frame.hidden = true;
-    fallback.hidden = false;
-    fallback.textContent = "لم يتم تحديد ملف PDF صالح.";
-    openNew.hidden = true;
-    download.hidden = true;
-    document.title = "ملف غير صالح — الأولمبياد الرياضي";
-    return;
-  }
-
-  const encodedPath = safeParts.map(part => encodeURIComponent(part)).join("/");
-  // Load the PDF from the same GitHub Pages site, not from GitHub's raw-file host.
-  const pagesPdfUrl = new URL("./" + encodedPath, window.location.href).href;
-  const downloadUrl = "https://github.com/" + REPO + "/raw/refs/heads/main/" + encodedPath + "?download=1";
-  const sourceName = safeParts[safeParts.length - 1].replace(/\.pdf$/i, "");
-  let filename = sourceName.replace(/[_-]+/g, " ").replace(/\barabic\b/ig, "").trim();
-  let formatted = sourceName.match(/^amc8[_-]?(\d{4})[_-]?arabic$/i);
-  if (formatted) filename = "AMC 8 · " + formatted[1];
-  formatted = sourceName.match(/^aime(\d{4})[_-]([12])$/i);
-  if (formatted) filename = "AIME · " + formatted[1] + " · Part " + (formatted[2] === "1" ? "I" : "II");
-  formatted = sourceName.match(/^amc12[_-]?(\d{4})[_-]?([ab])$/i);
-  if (formatted) filename = "AMC 12 · " + formatted[1] + formatted[2].toUpperCase();
-
-  title.textContent = filename;
-  document.title = filename + " — الأولمبياد الرياضي";
-  frame.src = pagesPdfUrl;
-  openNew.href = pagesPdfUrl;
-  download.href = downloadUrl;
-
-  frame.addEventListener("error", () => {
-    fallback.hidden = false;
-  });
+const params=new URLSearchParams(location.search),path=params.get("file")||"",parts=path.split("/");
+const valid=path.startsWith("papers/")&&path.toLowerCase().endsWith(".pdf")&&parts.every(p=>p&&p!=="."&&p!=="..");
+const title=document.getElementById("pdf-title"),frame=document.getElementById("pdf-frame"),fallback=document.getElementById("pdf-fallback"),open=document.getElementById("pdf-open-new"),download=document.getElementById("pdf-download");
+if(!valid){title.textContent="ملف غير صالح";frame.hidden=true;fallback.hidden=false;open.hidden=true;download.hidden=true;return;}
+const encoded=parts.map(encodeURIComponent).join("/"),url=new URL("./"+encoded,location.href).href;
+let name=parts[parts.length-1].replace(/\.pdf$/i,"").replace(/[_-]+/g," ");
+let m=name.match(/^aime(\d{4})\s+([12])$/i);if(m)name="AIME · "+m[1]+" · Part "+(m[2]==="1"?"I":"II");
+m=name.match(/^amc8\s*(\d{4})\s*arabic$/i);if(m)name="AMC 8 · "+m[1];
+m=name.match(/^amc12\s*(\d{4})\s*([ab])$/i);if(m)name="AMC 12 · "+m[1]+m[2].toUpperCase();
+title.textContent=name;document.title=name+" — الأولمبياد الرياضي";frame.src=url;open.href=url;
+download.href="https://github.com/Mehocha333/olympiad-community/raw/refs/heads/main/"+encoded+"?download=1";
 })();
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-<script src="palette.js?v=palette-repair-01"></script>
-<script src="theme.js?v=layout-repair-01"></script>
-<script src="audio.js?v=layout-repair-01"></script>
+<script src="palette.js?v=suckless-minimal-01"></script>
+<script src="theme.js?v=suckless-minimal-01"></script>
 </body>
 </html>

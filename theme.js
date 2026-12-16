@@ -1,57 +1,8 @@
 (() => {
-  "use strict";
-
-  const STORAGE_KEY = "olympiad-theme";
-  const root = document.documentElement;
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-  function readTheme() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === "dark" ? "dark" : "light";
-    } catch (_) {
-      return "dark";
-    }
-  }
-
-  function applyTheme(theme, persist) {
-    const next = theme === "dark" ? "dark" : "light";
-    root.dataset.theme = next;
-    root.style.colorScheme = next;
-    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#eaf2f7" : "#030914");
-    if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, next); } catch (_) {}
-    }
-    if (toggle) {
-      const light = next === "light";
-      toggle.setAttribute("aria-pressed", String(light));
-      toggle.setAttribute("aria-label", light ? "التبديل إلى الوضع الداكن" : "التبديل إلى الوضع الفاتح");
-      toggle.title = light ? "Switch to dark mode" : "Switch to light mode";
-      toggle.querySelector(".theme-label").textContent = light ? "الوضع الداكن" : "الوضع الفاتح";
-      toggle.querySelector(".theme-icon").textContent = light ? "☾" : "☼";
-      toggle.querySelector(".theme-meta").textContent = light ? "MODE / LIGHT" : "MODE / DARK";
-    }
-    document.dispatchEvent(new CustomEvent("olympiadthemechange", { detail: { theme: next } }));
-  }
-
-  let toggle = null;
-  function mountToggle() {
-    if (toggle || !document.body) return;
-    toggle = document.createElement("button");
-    toggle.className = "theme-toggle";
-    toggle.type = "button";
-    toggle.innerHTML = '<span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">الوضع الفاتح</span><span class="theme-meta">MODE / DARK</span>';
-    toggle.addEventListener("click", () => {
-      applyTheme(root.dataset.theme === "light" ? "dark" : "light", true);
-    });
-    document.body.appendChild(toggle);
-    applyTheme(root.dataset.theme || readTheme(), false);
-  }
-
-  applyTheme(readTheme(), false);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountToggle, { once: true });
-  } else {
-    mountToggle();
-  }
+"use strict";
+const key="olympiad-theme",root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+function read(){try{return localStorage.getItem(key)==="light"?"light":"dark"}catch(_){return "dark"}}
+function apply(mode,save){const value=mode==="light"?"light":"dark";root.dataset.theme=value;root.style.colorScheme=value;if(meta)meta.content=value==="light"?"#f4f4f2":"#000";if(save)try{localStorage.setItem(key,value)}catch(_){}if(button){button.textContent=value==="dark"?"فاتح":"داكن";button.title=value==="dark"?"التبديل إلى الوضع الفاتح":"التبديل إلى الوضع الداكن";button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(value==="light"))}}
+let button=null;function mount(){const tools=document.querySelector(".nav-tools");if(!tools||button)return;button=document.createElement("button");button.type="button";button.className="theme-toggle";button.addEventListener("click",()=>apply(root.dataset.theme==="light"?"dark":"light",true));tools.append(button);apply(root.dataset.theme||read(),false)}
+apply(read(),false);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
