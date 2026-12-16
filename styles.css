@@ -1827,3 +1827,56 @@ html[data-theme="dark"] .pdf-frame-wrap{background:#15191f;border-color:#666!imp
   .palette-settings-hint{margin-inline-start:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Keep the flat DOS surfaces regardless of the selected accent palette. */
+html[data-theme="light"][data-palette] body,
+html[data-theme="light"][data-palette]:not([data-palette="arctic"]) body,
+html[data-theme="dark"][data-palette] body,
+html[data-theme="dark"][data-palette]:not([data-palette="arctic"]) body{background:var(--bg)!important}
+html[data-theme="light"][data-palette] .site-header,
+html[data-theme="light"][data-palette] .hero,
+html[data-theme="light"][data-palette] .page-intro,
+html[data-theme="light"][data-palette] .portal-card,
+html[data-theme="light"][data-palette] .lesson-card,
+html[data-theme="light"][data-palette] .paper-section,
+html[data-theme="light"][data-palette] .palette-settings,
+html[data-theme="light"][data-palette] .theme-toggle,
+html[data-theme="light"][data-palette] .audio-toggle{
+  background:#e5e7ea!important;color:#17191d!important;border:1px solid #777!important;box-shadow:none!important
+}
+html[data-theme="light"][data-palette] .hero h1,
+html[data-theme="light"][data-palette] .section-heading h2,
+html[data-theme="light"][data-palette] .portal-card h3,
+html[data-theme="light"][data-palette] .lesson-card h2,
+html[data-theme="light"][data-palette] .page-intro h1,
+html[data-theme="light"][data-palette] .paper-section-title,
+html[data-theme="light"][data-palette] .paper-file-title,
+html[data-theme="light"][data-palette] .header-name{color:#17191d!important}
+html[data-theme="light"][data-palette] .hero-subtitle,
+html[data-theme="light"][data-palette] .portal-card p,
+html[data-theme="light"][data-palette] .lesson-card p,
+html[data-theme="light"][data-palette] .page-intro>p:last-child{color:#4b515a!important}
+html[data-theme="dark"][data-palette] .site-header,
+html[data-theme="dark"][data-palette] .hero,
+html[data-theme="dark"][data-palette] .page-intro,
+html[data-theme="dark"][data-palette] .portal-card,
+html[data-theme="dark"][data-palette] .lesson-card,
+html[data-theme="dark"][data-palette] .paper-section,
+html[data-theme="dark"][data-palette] .palette-settings,
+html[data-theme="dark"][data-palette] .theme-toggle,
+html[data-theme="dark"][data-palette] .audio-toggle{
+  background:#1a1e25!important;color:#e4e6e9!important;border:1px solid #666!important;box-shadow:none!important
+}
+html[data-theme="dark"][data-palette] .hero h1,
+html[data-theme="dark"][data-palette] .section-heading h2,
+html[data-theme="dark"][data-palette] .portal-card h3,
+html[data-theme="dark"][data-palette] .lesson-card h2,
+html[data-theme="dark"][data-palette] .page-intro h1,
+html[data-theme="dark"][data-palette] .paper-section-title,
+html[data-theme="dark"][data-palette] .paper-file-title,
+html[data-theme="dark"][data-palette] .header-name{color:#e4e6e9!important}
+html[data-theme="dark"][data-palette] .hero-subtitle,
+html[data-theme="dark"][data-palette] .portal-card p,
+html[data-theme="dark"][data-palette] .lesson-card p,
+html[data-theme="dark"][data-palette] .page-intro>p:last-child{color:#a3a8b0!important}
