@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#030914">
   <script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(_){document.documentElement.dataset.theme="dark"}</script>
+  <script>try{const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p}catch(_){}</script>
   <title>عارض أوراق المسابقات — الأولمبياد الرياضي</title>
-  <link rel="stylesheet" href="styles.css?v=glow-white-cursor-family-01">
+  <link rel="stylesheet" href="styles.css?v=palette-system-01">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Exo+2:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -130,6 +131,7 @@
   });
 })();
 </script>
+<script src="palette.js?v=palette-system-01"></script>
 <script src="theme.js?v=theme-switch-01"></script>
 <script src="console-ui.js?v=command-console-01"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
