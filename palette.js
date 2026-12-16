@@ -14,9 +14,16 @@ const fonts=[
   {id:"vazirmatn",name:"Vazirmatn",stack:'"Vazirmatn",Tahoma,Arial,sans-serif'},
   {id:"amiri",name:"Amiri",stack:'"Amiri",Tahoma,serif'}
 ];
+const MIN_SIZE=13,MAX_SIZE=22,DEFAULT_SIZE=16;
 function read(key,items,fallback){
   try{const value=localStorage.getItem(key);return items.some(item=>item.id===value)?value:fallback}
   catch(_){return fallback}
+}
+function readSize(){
+  try{
+    const value=Number(localStorage.getItem("olympiad-font-size"));
+    return Number.isInteger(value)&&value>=MIN_SIZE&&value<=MAX_SIZE?value:DEFAULT_SIZE;
+  }catch(_){return DEFAULT_SIZE}
 }
 function setColor(id,persist){
   const item=colors.find(option=>option.id===id)||colors[0];
@@ -46,8 +53,7 @@ function makePicker(type,label,items){
   if(type==="color"){
     const swatch=document.createElement("span");swatch.className="picker-current-swatch";swatch.setAttribute("aria-hidden","true");trigger.append(swatch);
   }else{
-    trigger.textContent="م";
-    trigger.style.fontFamily=fonts[0].stack;
+    trigger.textContent="م";trigger.style.fontFamily=fonts[0].stack;
   }
   const panel=document.createElement("div");
   panel.className="picker-menu";
@@ -67,42 +73,70 @@ function makePicker(type,label,items){
     }
     option.addEventListener("click",()=>{
       type==="color"?setColor(item.id,true):setFont(item.id,true);
-      closeAll();
-      trigger.focus();
+      closePickers();trigger.focus();
     });
     panel.append(option);
   });
   trigger.addEventListener("click",()=>{
     const open=wrapper.dataset.open!=="true";
-    closeAll();
+    closePickers();
     wrapper.dataset.open=String(open);
     trigger.setAttribute("aria-expanded",String(open));
   });
   wrapper.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){closeAll();trigger.focus()}
+    if(event.key==="Escape"){closePickers();trigger.focus()}
   });
   wrapper.append(trigger,panel);
   return wrapper;
 }
-function closeAll(){
+function closePickers(){
   document.querySelectorAll(".picker-control[data-open='true']").forEach(wrapper=>{
     wrapper.dataset.open="false";
     wrapper.querySelector(".picker-trigger").setAttribute("aria-expanded","false");
   });
 }
+function makeSizeControl(){
+  const wrapper=document.createElement("label");
+  wrapper.className="font-size-control";
+  wrapper.htmlFor="site-font-size";
+  const label=document.createElement("span");
+  label.textContent="SIZE";
+  const range=document.createElement("input");
+  range.type="range";range.id="site-font-size";range.min=String(MIN_SIZE);
+  range.max=String(MAX_SIZE);range.step="1";range.value=String(readSize());
+  range.setAttribute("aria-label","Site font size");
+  const output=document.createElement("output");
+  output.htmlFor="site-font-size";
+  output.className="font-size-value";
+  function update(value,save){
+    const size=Math.max(MIN_SIZE,Math.min(MAX_SIZE,Number(value)||DEFAULT_SIZE));
+    root.style.setProperty("--site-font-size",size+"px");
+    range.value=String(size);output.value=size+"px";output.textContent=size+"px";
+    if(save)try{localStorage.setItem("olympiad-font-size",String(size))}catch(_){}
+  }
+  range.addEventListener("input",()=>update(range.value,true));
+  update(readSize(),false);
+  wrapper.append(label,range,output);
+  return wrapper;
+}
 function mount(){
   const tools=document.querySelector(".nav-tools");
   if(!tools||tools.querySelector(".picker-control"))return;
   tools.setAttribute("aria-label","Appearance settings");
-  tools.append(makePicker("color","Color",colors),makePicker("font","Font",fonts));
+  tools.append(
+    makePicker("color","Color",colors),
+    makePicker("font","Font",fonts),
+    makeSizeControl()
+  );
   setColor(read("olympiad-palette",colors,"arctic"),false);
   setFont(read("olympiad-font",fonts,"reem-kufi"),false);
   document.addEventListener("pointerdown",event=>{
-    if(!event.target.closest(".picker-control"))closeAll();
+    if(!event.target.closest(".picker-control"))closePickers();
   });
 }
 setColor(read("olympiad-palette",colors,"arctic"),false);
 setFont(read("olympiad-font",fonts,"reem-kufi"),false);
+root.style.setProperty("--site-font-size",readSize()+"px");
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});
 else mount();
 })();
