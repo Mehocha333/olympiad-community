@@ -1065,63 +1065,20 @@ html[data-theme="light"] .math-float.is-focus{color:#075779;text-shadow:0 0 10px
 
 
 
-/* CONTROLLED SMOOTH SCROLL + CUSTOM SCROLLBAR */
+/* Smooth document scrolling; the custom ruler replaces only the viewport scrollbar. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 20px;
-  scrollbar-width: thin;
-  scrollbar-color: #39a9d2 #0b1b2d;
-}
-body {
-  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track,
-*::-webkit-scrollbar-track {
-  background: linear-gradient(90deg, #071525, #10263c 50%, #08182a);
-  border-left: 1px solid rgba(116,185,211,.14);
-}
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb,
-*::-webkit-scrollbar-thumb {
-  min-height: 38px;
-  border: 3px solid transparent;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #c7f5ff, #58c7e8 45%, #1b779f);
-  background-clip: padding-box;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.55);
-}
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover,
-*::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #ecfcff, #82e0f6 45%, #258fb8);
-  background-clip: padding-box;
-}
-html::-webkit-scrollbar-corner,
-body::-webkit-scrollbar-corner,
-*::-webkit-scrollbar-corner { background: #081728; }
-
-html[data-theme="light"] {
-  scrollbar-color: #289bc2 #d7eaf0;
-}
-html[data-theme="light"]::-webkit-scrollbar-track,
-html[data-theme="light"] body::-webkit-scrollbar-track,
-html[data-theme="light"] *::-webkit-scrollbar-track {
-  background: linear-gradient(90deg, #d3e7ef, #eaf5f8 50%, #d3e7ef);
-  border-left-color: rgba(49,119,148,.14);
-}
-html[data-theme="light"]::-webkit-scrollbar-thumb,
-html[data-theme="light"] body::-webkit-scrollbar-thumb,
-html[data-theme="light"] *::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #fff, #96e0f3 45%, #258bb5);
-  background-clip: padding-box;
-}
+body { overscroll-behavior-y: contain; }
 
 /* A single soft light source follows the pointer behind all content. */
 .cursor-light {
@@ -1206,4 +1163,162 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
 @media(prefers-reduced-motion:reduce){
   .brand.brand-image:hover img,
   .brand.brand-image:focus-visible img{animation:none}
+}
+
+
+/* Minimal ruler-style page scrollbar */
+.scroll-ruler{
+  position:fixed;
+  z-index:9000;
+  top:clamp(104px,14vh,142px);
+  bottom:clamp(68px,10vh,104px);
+  right:10px;
+  width:48px;
+  color:#8ea2b8;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .2s ease,visibility .2s ease;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+.scroll-ruler.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.scroll-ruler__readout{
+  position:absolute;
+  top:-21px;
+  right:0;
+  min-width:34px;
+  color:#7bd9f5;
+  font:600 10px/1 "Rajdhani","Arial Narrow",sans-serif;
+  letter-spacing:.12em;
+  text-align:right;
+  text-shadow:0 0 10px rgba(105,196,228,.35);
+  font-variant-numeric:tabular-nums;
+}
+.scroll-ruler__scale{
+  position:absolute;
+  inset:0 0 0 auto;
+  width:100%;
+  cursor:ns-resize;
+}
+.scroll-ruler__scale:before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:7px;
+  width:1px;
+  background:rgba(142,162,184,.22);
+}
+.scroll-ruler__tick{
+  position:absolute;
+  top:var(--tick-position);
+  right:7px;
+  width:5px;
+  height:1px;
+  background:rgba(142,162,184,.42);
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.scroll-ruler__tick.is-major{
+  width:10px;
+  background:rgba(174,194,211,.62);
+}
+.scroll-ruler__tick.is-labelled{
+  width:14px;
+  background:rgba(188,209,225,.78);
+}
+.scroll-ruler__label{
+  position:absolute;
+  top:var(--tick-position);
+  right:25px;
+  color:rgba(174,194,211,.72);
+  font:500 9px/1 "Rajdhani","Arial Narrow",sans-serif;
+  letter-spacing:.04em;
+  transform:translateY(-50%);
+  pointer-events:none;
+  font-variant-numeric:tabular-nums;
+}
+.scroll-ruler__label.is-first{transform:none}
+.scroll-ruler__label.is-last{transform:translateY(-100%)}
+.scroll-ruler__progress{
+  position:absolute;
+  top:0;
+  right:6px;
+  width:2px;
+  height:var(--scroll-progress,0%);
+  max-height:100%;
+  background:linear-gradient(180deg,rgba(105,196,228,.55),rgba(105,196,228,.18));
+  pointer-events:none;
+}
+.scroll-ruler__marker{
+  position:absolute;
+  top:var(--scroll-progress,0%);
+  right:0;
+  width:23px;
+  height:2px;
+  background:#72d8f4;
+  box-shadow:0 0 7px rgba(105,196,228,.5),0 0 15px rgba(105,196,228,.22);
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.scroll-ruler__marker:after{
+  content:"";
+  position:absolute;
+  right:5px;
+  top:50%;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#c7f4ff;
+  box-shadow:0 0 7px rgba(105,196,228,.65);
+  transform:translate(50%,-50%);
+}
+.scroll-ruler:focus-visible{
+  outline:1px solid rgba(105,196,228,.8);
+  outline-offset:4px;
+}
+html[data-theme="light"] .scroll-ruler__readout{
+  color:#1689aa;
+  text-shadow:0 0 8px rgba(22,137,170,.18);
+}
+html[data-theme="light"] .scroll-ruler__scale:before{background:rgba(57,104,128,.22)}
+html[data-theme="light"] .scroll-ruler__tick{background:rgba(57,104,128,.4)}
+html[data-theme="light"] .scroll-ruler__tick.is-major{background:rgba(57,104,128,.62)}
+html[data-theme="light"] .scroll-ruler__tick.is-labelled{background:rgba(40,91,117,.78)}
+html[data-theme="light"] .scroll-ruler__label{color:rgba(48,91,112,.72)}
+html[data-theme="light"] .scroll-ruler__progress{background:linear-gradient(180deg,rgba(22,137,170,.58),rgba(22,137,170,.16))}
+html[data-theme="light"] .scroll-ruler__marker{
+  background:#1689aa;
+  box-shadow:0 0 7px rgba(22,137,170,.36),0 0 14px rgba(22,137,170,.16);
+}
+html[data-theme="light"] .scroll-ruler__marker:after{
+  background:#e2faff;
+  box-shadow:0 0 7px rgba(22,137,170,.55);
+}
+@media(max-width:760px){
+  .scroll-ruler{
+    right:3px;
+    width:35px;
+    top:112px;
+    bottom:76px;
+  }
+  .scroll-ruler__scale:before{right:5px}
+  .scroll-ruler__tick{right:5px;width:4px}
+  .scroll-ruler__tick.is-major{width:8px}
+  .scroll-ruler__tick.is-labelled{width:11px}
+  .scroll-ruler__label{right:19px;font-size:8px}
+  .scroll-ruler__progress{right:4px}
+  .scroll-ruler__marker{width:19px}
+}
+@media(max-height:480px){
+  .scroll-ruler{top:78px;bottom:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-ruler{transition:none}
 }
