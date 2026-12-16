@@ -29,3 +29,11 @@
 ثم افتح `http://localhost:8000`.
 
 ملاحظة: لا تضع ملف ZIP نفسه داخل `papers/`؛ ارفع ملفات PDF فقط.
+
+
+## Custom cursor attribution
+
+The animated Hachiware cursor artwork is by **PandoraBonf**:
+https://www.rw-designer.com/cursor-set/hachiware
+
+The supplied cursor pack states a **Creative Commons Attribution–NonCommercial (CC BY-NC)** licence. The Windows ANI animations were converted to APNG for browser use. Commercial use is not permitted under the supplied licence. See `assets/cursors/ATTRIBUTION.txt`.
