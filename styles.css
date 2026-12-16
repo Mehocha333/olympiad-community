@@ -1166,22 +1166,47 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
 }
 
 
-/* Minimal ruler-style page scrollbar */
+/* Full-height neon ruler scrollbar */
 .scroll-ruler{
   position:fixed;
   z-index:9000;
-  top:clamp(104px,14vh,142px);
-  bottom:clamp(68px,10vh,104px);
-  right:10px;
-  width:48px;
-  color:#8ea2b8;
+  top:0;
+  right:0;
+  bottom:0;
+  width:62px;
+  color:#a8c5d9;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transition:opacity .2s ease,visibility .2s ease;
+  overflow:visible;
   user-select:none;
   -webkit-user-select:none;
   touch-action:none;
+  background:
+    linear-gradient(90deg,rgba(4,16,30,.16) 0%,rgba(4,16,30,.56) 58%,rgba(3,12,24,.88) 100%);
+  border-left:1px solid rgba(84,233,255,.25);
+  box-shadow:
+    -8px 0 24px rgba(0,0,0,.14),
+    inset 1px 0 0 rgba(255,255,255,.035);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:opacity .25s ease,visibility .25s ease,border-color .25s ease;
+}
+.scroll-ruler:before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-1px;
+  width:1px;
+  background:linear-gradient(180deg,
+    transparent 0%,
+    rgba(84,233,255,.35) 12%,
+    rgba(84,233,255,.12) 50%,
+    rgba(84,233,255,.4) 88%,
+    transparent 100%);
+  box-shadow:0 0 10px rgba(84,233,255,.5),0 0 22px rgba(84,233,255,.2);
+  pointer-events:none;
 }
 .scroll-ruler.is-visible{
   opacity:1;
@@ -1190,19 +1215,19 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
 }
 .scroll-ruler__readout{
   position:absolute;
-  top:-21px;
-  right:0;
-  min-width:34px;
-  color:#7bd9f5;
-  font:600 10px/1 "Rajdhani","Arial Narrow",sans-serif;
-  letter-spacing:.12em;
-  text-align:right;
-  text-shadow:0 0 10px rgba(105,196,228,.35);
+  top:13px;
+  right:8px;
+  min-width:42px;
+  color:#a3f0ff;
+  font:700 11px/1 "Rajdhani","Arial Narrow",sans-serif;
+  letter-spacing:.14em;
+  text-align:center;
   font-variant-numeric:tabular-nums;
+  text-shadow:0 0 5px rgba(84,233,255,.85),0 0 13px rgba(84,233,255,.58),0 0 24px rgba(84,233,255,.25);
 }
 .scroll-ruler__scale{
   position:absolute;
-  inset:0 0 0 auto;
+  inset:36px 0 34px 0;
   width:100%;
   cursor:ns-resize;
 }
@@ -1211,114 +1236,135 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
   position:absolute;
   top:0;
   bottom:0;
-  right:7px;
+  right:9px;
   width:1px;
-  background:rgba(142,162,184,.22);
+  background:linear-gradient(180deg,rgba(84,233,255,.08),rgba(116,209,239,.28) 12%,rgba(116,209,239,.2) 88%,rgba(84,233,255,.08));
+  box-shadow:0 0 9px rgba(84,233,255,.18);
+  pointer-events:none;
 }
 .scroll-ruler__tick{
   position:absolute;
   top:var(--tick-position);
-  right:7px;
-  width:5px;
+  right:9px;
+  width:4px;
   height:1px;
-  background:rgba(142,162,184,.42);
+  background:rgba(142,194,218,.5);
   transform:translateY(-50%);
   pointer-events:none;
+  transition:background .2s ease,width .2s ease,box-shadow .2s ease;
+}
+.scroll-ruler__tick.is-mid{
+  width:6px;
+  background:rgba(153,218,239,.65);
 }
 .scroll-ruler__tick.is-major{
-  width:10px;
-  background:rgba(174,194,211,.62);
+  width:11px;
+  height:1px;
+  background:rgba(181,237,252,.88);
+  box-shadow:0 0 5px rgba(84,233,255,.28);
 }
 .scroll-ruler__tick.is-labelled{
-  width:14px;
-  background:rgba(188,209,225,.78);
+  width:17px;
+  height:2px;
+  background:#a4efff;
+  box-shadow:0 0 6px rgba(84,233,255,.55),0 0 13px rgba(84,233,255,.2);
 }
 .scroll-ruler__label{
   position:absolute;
   top:var(--tick-position);
-  right:25px;
-  color:rgba(174,194,211,.72);
-  font:500 9px/1 "Rajdhani","Arial Narrow",sans-serif;
-  letter-spacing:.04em;
+  right:31px;
+  color:rgba(178,215,231,.82);
+  font:600 9px/1 "Rajdhani","Arial Narrow",sans-serif;
+  letter-spacing:.06em;
   transform:translateY(-50%);
   pointer-events:none;
   font-variant-numeric:tabular-nums;
+  text-shadow:0 0 7px rgba(84,233,255,.16);
 }
 .scroll-ruler__label.is-first{transform:none}
 .scroll-ruler__label.is-last{transform:translateY(-100%)}
 .scroll-ruler__progress{
   position:absolute;
   top:0;
-  right:6px;
+  right:8px;
   width:2px;
   height:var(--scroll-progress,0%);
   max-height:100%;
-  background:linear-gradient(180deg,rgba(105,196,228,.55),rgba(105,196,228,.18));
+  background:linear-gradient(180deg,#b3f5ff 0%,rgba(84,233,255,.72) 45%,rgba(84,233,255,.3) 100%);
+  box-shadow:0 0 6px rgba(84,233,255,.65),0 0 14px rgba(84,233,255,.28);
   pointer-events:none;
 }
 .scroll-ruler__marker{
   position:absolute;
   top:var(--scroll-progress,0%);
   right:0;
-  width:23px;
+  width:29px;
   height:2px;
-  background:#72d8f4;
-  box-shadow:0 0 7px rgba(105,196,228,.5),0 0 15px rgba(105,196,228,.22);
+  background:#d0faff;
+  box-shadow:0 0 6px #54e9ff,0 0 13px rgba(84,233,255,.9),0 0 25px rgba(84,233,255,.55);
   transform:translateY(-50%);
+  transition:top .07s linear;
   pointer-events:none;
 }
 .scroll-ruler__marker:after{
   content:"";
   position:absolute;
-  right:5px;
+  right:7px;
   top:50%;
-  width:5px;
-  height:5px;
+  width:7px;
+  height:7px;
   border-radius:50%;
-  background:#c7f4ff;
-  box-shadow:0 0 7px rgba(105,196,228,.65);
+  background:#e5fcff;
+  box-shadow:0 0 7px #54e9ff,0 0 16px rgba(84,233,255,.9);
   transform:translate(50%,-50%);
 }
+.scroll-ruler:hover .scroll-ruler__tick.is-major{
+  background:#d2faff;
+  box-shadow:0 0 8px rgba(84,233,255,.6),0 0 15px rgba(84,233,255,.2);
+}
+.scroll-ruler:hover .scroll-ruler__label{
+  color:#e0faff;
+  text-shadow:0 0 9px rgba(84,233,255,.4);
+}
 .scroll-ruler:focus-visible{
-  outline:1px solid rgba(105,196,228,.8);
-  outline-offset:4px;
+  outline:1px solid rgba(105,225,255,.9);
+  outline-offset:-3px;
+}
+html[data-theme="light"] .scroll-ruler{
+  background:linear-gradient(90deg,rgba(220,240,247,.38),rgba(233,246,250,.82) 58%,rgba(218,239,246,.96));
+  border-left-color:rgba(22,137,170,.3);
+  box-shadow:-8px 0 24px rgba(31,100,128,.08),inset 1px 0 0 rgba(255,255,255,.65);
+}
+html[data-theme="light"] .scroll-ruler:before{
+  background:linear-gradient(180deg,transparent,rgba(22,137,170,.34) 12%,rgba(22,137,170,.15) 50%,rgba(22,137,170,.4) 88%,transparent);
+  box-shadow:0 0 10px rgba(22,137,170,.24);
 }
 html[data-theme="light"] .scroll-ruler__readout{
-  color:#1689aa;
-  text-shadow:0 0 8px rgba(22,137,170,.18);
+  color:#087d9f;
+  text-shadow:0 0 5px rgba(22,137,170,.3),0 0 13px rgba(22,137,170,.18);
 }
-html[data-theme="light"] .scroll-ruler__scale:before{background:rgba(57,104,128,.22)}
-html[data-theme="light"] .scroll-ruler__tick{background:rgba(57,104,128,.4)}
-html[data-theme="light"] .scroll-ruler__tick.is-major{background:rgba(57,104,128,.62)}
-html[data-theme="light"] .scroll-ruler__tick.is-labelled{background:rgba(40,91,117,.78)}
-html[data-theme="light"] .scroll-ruler__label{color:rgba(48,91,112,.72)}
-html[data-theme="light"] .scroll-ruler__progress{background:linear-gradient(180deg,rgba(22,137,170,.58),rgba(22,137,170,.16))}
-html[data-theme="light"] .scroll-ruler__marker{
-  background:#1689aa;
-  box-shadow:0 0 7px rgba(22,137,170,.36),0 0 14px rgba(22,137,170,.16);
-}
-html[data-theme="light"] .scroll-ruler__marker:after{
-  background:#e2faff;
-  box-shadow:0 0 7px rgba(22,137,170,.55);
-}
+html[data-theme="light"] .scroll-ruler__scale:before{background:linear-gradient(180deg,rgba(22,137,170,.08),rgba(22,137,170,.28),rgba(22,137,170,.08))}
+html[data-theme="light"] .scroll-ruler__tick{background:rgba(43,112,138,.48)}
+html[data-theme="light"] .scroll-ruler__tick.is-mid{background:rgba(28,121,151,.65)}
+html[data-theme="light"] .scroll-ruler__tick.is-major{background:rgba(18,112,145,.84);box-shadow:0 0 5px rgba(22,137,170,.2)}
+html[data-theme="light"] .scroll-ruler__tick.is-labelled{background:#1689aa;box-shadow:0 0 7px rgba(22,137,170,.34)}
+html[data-theme="light"] .scroll-ruler__label{color:rgba(29,83,107,.85);text-shadow:0 0 7px rgba(22,137,170,.12)}
+html[data-theme="light"] .scroll-ruler__progress{background:linear-gradient(180deg,#1689aa,rgba(22,137,170,.3));box-shadow:0 0 7px rgba(22,137,170,.4)}
+html[data-theme="light"] .scroll-ruler__marker{background:#087d9f;box-shadow:0 0 6px rgba(22,137,170,.65),0 0 18px rgba(22,137,170,.38)}
+html[data-theme="light"] .scroll-ruler__marker:after{background:#f2fdff;box-shadow:0 0 8px rgba(22,137,170,.75)}
 @media(max-width:760px){
-  .scroll-ruler{
-    right:3px;
-    width:35px;
-    top:112px;
-    bottom:76px;
-  }
-  .scroll-ruler__scale:before{right:5px}
-  .scroll-ruler__tick{right:5px;width:4px}
-  .scroll-ruler__tick.is-major{width:8px}
-  .scroll-ruler__tick.is-labelled{width:11px}
-  .scroll-ruler__label{right:19px;font-size:8px}
-  .scroll-ruler__progress{right:4px}
-  .scroll-ruler__marker{width:19px}
-}
-@media(max-height:480px){
-  .scroll-ruler{top:78px;bottom:42px}
+  .scroll-ruler{width:48px}
+  .scroll-ruler__readout{right:4px;min-width:38px;font-size:10px}
+  .scroll-ruler__scale:before{right:7px}
+  .scroll-ruler__tick{right:7px;width:3px}
+  .scroll-ruler__tick.is-mid{width:5px}
+  .scroll-ruler__tick.is-major{width:9px}
+  .scroll-ruler__tick.is-labelled{width:13px}
+  .scroll-ruler__label{right:25px;font-size:8px}
+  .scroll-ruler__progress{right:6px}
+  .scroll-ruler__marker{width:24px}
 }
 @media(prefers-reduced-motion:reduce){
   .scroll-ruler{transition:none}
+  .scroll-ruler__marker{transition:none}
 }
