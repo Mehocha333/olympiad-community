@@ -8,9 +8,9 @@
   function readTheme() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === "light" || saved === "dark" ? saved : "light";
+      return saved === "light" || saved === "dark" ? saved : "dark";
     } catch (_) {
-      return "light";
+      return "dark";
     }
   }
 
@@ -18,7 +18,7 @@
     const next = theme === "light" ? "light" : "dark";
     root.dataset.theme = next;
     root.style.colorScheme = next;
-    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#eaf2f7" : "#102434");
+    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#eaf2f7" : "#030914");
     if (persist) {
       try { localStorage.setItem(STORAGE_KEY, next); } catch (_) {}
     }
