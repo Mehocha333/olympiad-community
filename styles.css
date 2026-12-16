@@ -1389,3 +1389,85 @@ input[type="text"],input[type="search"],input[type="email"],input[type="url"],in
 /* 3D mouse-tilt cards (tilt-effect.js) */
 .tilt-glare{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),rgba(105,196,228,.18),transparent 62%)}
 
+.portal-card,
+.lesson-card,
+.network-card,
+.paper-section{
+  animation-fill-mode:backwards;
+}
+
+/* 2. Fix stacking: overlays (0) < cursor light (1) < content (2) < controls (9000+). */
+.cursor-light{z-index:1}
+.site-shell{z-index:2}
+
+/* 3. Stop transforms/animations from creating a horizontal scrollbar. */
+body{overflow-x:clip}
+
+/* 4. Base styling for section flags (previously light-theme only). */
+.paper-section-flag{
+  display:block;
+  width:26px;height:18px;flex:0 0 auto;
+  object-fit:cover;border-radius:2px;
+  border:1px solid rgba(180,205,225,.38);
+  box-shadow:0 1px 4px rgba(0,0,0,.24);
+}
+
+/* 5. Custom cursor only for fine pointers; touch/coarse uses native cursors. */
+@media (hover:none),(pointer:coarse){
+  html,body,body *{cursor:auto!important}
+  a,button,summary,select,label,[role="button"],[role="link"]{cursor:pointer!important}
+  input[type="text"],input[type="search"],input[type="email"],
+  input[type="url"],input[type="password"],input[type="number"],
+  textarea,[contenteditable="true"]{cursor:text!important}
+}
+
+/* 6. Typography & selection polish. */
+h1,h2,h3,.hero h1,.page-intro h1,.section-heading h2{text-wrap:balance}
+p,li{text-wrap:pretty}
+a{text-underline-offset:2px}
+::selection{background:rgba(84,233,255,.30);color:#f3fbff}
+html[data-theme="light"] ::selection{background:rgba(8,127,159,.22);color:#0c2e3f}
+
+/* 7. Images can never overflow their containers. */
+img{max-width:100%}
+
+/* 8. Honour prefers-contrast:more. */
+@media (prefers-contrast:more){
+  :root{--line:rgba(120,225,255,.70);--line-soft:rgba(120,225,255,.35);--muted:#b7d6e6}
+  html[data-theme="light"]{--line:rgba(8,110,140,.80);--line-soft:rgba(8,110,140,.40);--muted:#3d6478}
+  .nav a,.paper-file-actions a,.network-link{border-width:2px}
+}
+
+/* 9. Fallback when backdrop-filter is unsupported. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .scroll-ruler,.audio-toggle,.theme-toggle{background-color:rgba(4,16,30,.92)}
+  html[data-theme="light"] .scroll-ruler,
+  html[data-theme="light"] .audio-toggle,
+  html[data-theme="light"] .theme-toggle{background-color:rgba(235,246,250,.96)}
+}
+
+/* 10. Keep the entrance animation cheap and hover transitions snappy. */
+.portal-card,.lesson-card,.network-card,.paper-section{
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),
+             border-color .24s, box-shadow .24s, filter .24s;
+}
+
+/* 11. Optional: remove the dead light-theme logo chrome cleanly. */
+html[data-theme="light"] .brand.brand-image{
+  border:0; box-shadow:none;
+}
+
+/* 12. If JS is disabled and the custom ruler never appears,
+       restore a native scrollbar so the page remains usable. */
+@supports selector(:has(*)){
+  html:not(:has(.scroll-ruler.is-visible)){
+    scrollbar-width:auto;
+  }
+  html:not(:has(.scroll-ruler.is-visible))::-webkit-scrollbar{
+    width:12px;height:12px;display:block;
+  }
+  html:not(:has(.scroll-ruler.is-visible))::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,#45627f,#102743);
+    border:3px solid #020610;border-radius:999px;
+  }
+}
