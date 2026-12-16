@@ -1169,54 +1169,41 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
 }
 
 
-/* Transparent logo + staged brush-draw hover animation */
+/* Transparent logo with a clean single-image hover reveal */
 .brand.brand-image{
-  width:104px;height:68px;padding:0;display:block;position:relative;overflow:visible;
-  background:transparent!important;border:0!important;box-shadow:none!important;clip-path:none!important;
+  width:104px;
+  height:68px;
+  padding:0;
+  display:block;
+  position:relative;
+  overflow:visible;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  clip-path:none!important;
 }
-.brand.brand-image .brand-static-logo,
-.brand.brand-image .brand-draw-logo{
-  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;
+.brand.brand-image img{
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:1;
+  clip-path:inset(0 0 0 0);
 }
-.brand.brand-image .brand-static-logo{
-  opacity:1;transition:opacity .12s ease;
+.brand.brand-image:hover img,
+.brand.brand-image:focus-visible img{
+  animation:olympiad-logo-reveal .95s cubic-bezier(.18,.72,.25,1) both;
 }
-.brand.brand-image .brand-draw-logo{
-  opacity:0;overflow:visible;pointer-events:none;transition:opacity .12s ease;
+@keyframes olympiad-logo-reveal{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0 0 0)}
 }
-.brand:hover .brand-static-logo,
-.brand:focus-visible .brand-static-logo{opacity:0}
-.brand:hover .brand-draw-logo,
-.brand:focus-visible .brand-draw-logo{opacity:1}
-.brand-draw-logo .draw-pen{stroke-dashoffset:1}
-.brand:hover .brand-draw-logo .draw-red,
-.brand:focus-visible .brand-draw-logo .draw-red{
-  animation:olympiad-logo-draw .86s cubic-bezier(.2,.72,.28,1) 0s both;
+@media(max-width:760px){
+  .brand.brand-image{width:78px;height:54px}
 }
-.brand:hover .brand-draw-logo .draw-blue,
-.brand:focus-visible .brand-draw-logo .draw-blue{
-  animation:olympiad-logo-draw .52s cubic-bezier(.2,.72,.28,1) .82s both;
-}
-.brand:hover .brand-draw-logo .draw-yellow,
-.brand:focus-visible .brand-draw-logo .draw-yellow{
-  animation:olympiad-logo-draw .72s cubic-bezier(.2,.72,.28,1) .82s both;
-}
-.brand:hover .brand-draw-logo .draw-slash,
-.brand:focus-visible .brand-draw-logo .draw-slash{
-  animation:olympiad-logo-draw .28s ease-out 1.42s both;
-}
-.brand-draw-logo .star-piece{
-  opacity:0;transform:scale(.56) rotate(-13deg);
-  transform-box:fill-box;transform-origin:center;
-}
-.brand:hover .brand-draw-logo .star-piece,
-.brand:focus-visible .brand-draw-logo .star-piece{
-  animation:olympiad-logo-star .38s cubic-bezier(.18,.9,.25,1.28) 1.55s both;
-}
-@keyframes olympiad-logo-draw{to{stroke-dashoffset:0}}
-@keyframes olympiad-logo-star{to{opacity:1;transform:scale(1) rotate(0)}}
-@media(max-width:760px){.brand.brand-image{width:78px;height:54px}}
 @media(prefers-reduced-motion:reduce){
-  .brand.brand-image .brand-draw-logo{display:none!important}
-  .brand.brand-image .brand-static-logo{opacity:1!important;transition:none!important}
+  .brand.brand-image:hover img,
+  .brand.brand-image:focus-visible img{animation:none}
 }
