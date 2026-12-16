@@ -1,59 +1,61 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f4f0">
-  <script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(_){document.documentElement.dataset.theme="light"}</script>
-  <script>try{const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p}catch(_){}</script>
-  <title>أوراق تدريبية — الأولمبياد الرياضي</title>
-  <link rel="stylesheet" href="styles.css?v=layout-repair-01">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/olympiad-logo-hq.png?v=transparent-20261215">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p}catch(_){document.documentElement.dataset.theme="dark"}</script>
+<title>أوراق تدريبية — الأولمبياد الرياضي</title>
+<link rel="stylesheet" href="styles.css?v=suckless-minimal-01">
+<link rel="icon" type="image/png" href="assets/olympiad-logo-hq.png">
 </head>
 <body>
 <div class="site-shell">
-  
 <header class="site-header">
-  <a class="brand brand-image" href="index.html" aria-label="الرئيسية">
-    <img src="assets/olympiad-logo-hq.png?v=transparent-20261215" alt="شعار الأولمبياد الرياضي">
-  </a>
-  <div class="header-id">
-    <span class="header-kicker">MATH OLYMPIAD / DIGITAL ARCHIVE</span>
-    <span class="header-name">مركز موارد الأولمبياد الرياضي</span>
-  </div>
-  <nav class="nav" aria-label="التنقل الرئيسي">
-    <a href="index.html" ><span class="nav-index">01</span>الرئيسية</a>
-    <a href="lessons.html" ><span class="nav-index">02</span>الدروس</a>
-    <a href="papers.html" aria-current="page"><span class="nav-index">03</span>أوراق تدريبية</a>
-  </nav>
+<a class="brand" href="index.html">
+<img src="assets/olympiad-logo-hq.png" alt="">
+<span><strong>الأولمبياد الرياضي</strong><small>مركز موارد الأولمبياد الرياضي</small></span>
+</a>
+<p class="tagline">موارد عربية لمسابقات الرياضيات</p>
 </header>
-  <main>
-    <section class="page-intro">
-      <p class="eyebrow"><span class="status-dot"></span> COMPETITION ARCHIVE <i> / 003</i></p>
-      <h1>أوراق تدريبية</h1>
-      <p><strong id="total-count">—</strong> ملف PDF — ابحث باسم المسابقة أو السنة، ثم افتح الورقة أو نزّلها.</p>
-    </section>
-    <section class="paper-tools" aria-label="البحث والتصفية">
-      <label class="search-field"><span>⌕</span><input id="paper-search" type="search" placeholder="ابحث بالمسابقة أو السنة أو اسم الملف…" aria-label="ابحث في الأوراق"></label>
-      <label class="filter-field"><span>FILTER /</span><select id="paper-filter" aria-label="تصفية حسب المسابقة"><option value="all">كل المسابقات</option></select></label>
-    </section>
-    <p class="paper-results" id="paper-results" aria-live="polite">جارٍ قراءة ملفات المستودع…</p>
-    <section id="papers-library" class="papers-library" aria-label="مكتبة الأوراق">
-      <p class="library-loading">جارٍ تحميل قائمة الأوراق…</p>
-    </section>
-  </main>
-  <footer class="site-footer">
-  <span>OLYMPIAD MATHEMATICS RESOURCE CENTER</span>
-  <span>معًا نحو التميز في الرياضيات <b>◈</b></span>
-  <a class="cursor-credit" href="https://www.rw-designer.com/cursor-set/glow-white" target="_blank" rel="noopener noreferrer">Glow White cursor set · Creactor Cursor 0.2 · Public Domain</a>
+<nav class="top-nav" aria-label="التنقل الرئيسي">
+<div class="top-links">
+<a href="index.html" >الرئيسية</a>
+<a href="lessons.html" >الدروس</a>
+<a href="papers.html" aria-current="page">أوراق تدريبية</a>
+<a href="index.html#community">المجتمع</a>
+</div>
+<div class="nav-tools" aria-label="إعدادات المظهر"></div>
+</nav>
+<div class="page-layout">
+<aside class="side-nav" aria-label="روابط سريعة">
+<h2>الأقسام</h2>
+<a href="index.html">الرئيسية</a>
+<a href="lessons.html">فروع الرياضيات</a>
+<a href="papers.html">مكتبة الأوراق</a>
+<hr>
+<h2>اختصارات</h2>
+<a href="papers.html#paper-search">البحث عن ورقة</a>
+<a href="papers.html#papers-library">جميع المسابقات</a>
+<a href="index.html#community">مجتمع الأولمبياد</a>
+</aside>
+<main class="content ">
+<h1>أوراق تدريبية</h1>
+<p class="intro"><strong id="total-count">—</strong> ملف PDF في الأرشيف. ابحث باسم المسابقة أو السنة، أو اختر مسابقة من القائمة.</p>
+<div class="paper-tools" aria-label="البحث والتصفية">
+<label><span>بحث</span><input id="paper-search" type="search" placeholder="اسم المسابقة أو السنة أو الملف…" aria-label="ابحث في الأوراق"></label>
+<label><span>المسابقة</span><select id="paper-filter" aria-label="تصفية حسب المسابقة"><option value="all">كل المسابقات</option></select></label>
+</div>
+<p class="paper-results" id="paper-results" aria-live="polite">جارٍ تحميل قائمة الأوراق…</p>
+<section id="papers-library" class="papers-library" aria-label="مكتبة الأوراق"><p class="library-loading">جارٍ قراءة ملفات المستودع…</p></section><script src="papers.js?v=suckless-minimal-01"></script>
+</main>
+</div>
+<footer class="site-footer">
+<span>الأولمبياد الرياضي · Mathematics Archive</span>
+<a href="papers.html">مكتبة أوراق المسابقات</a>
 </footer>
 </div>
-<script src="papers.js?v=pdf-viewer-20261215"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-<script src="palette.js?v=palette-repair-01"></script>
-<script src="theme.js?v=layout-repair-01"></script>
-<script src="audio.js?v=layout-repair-01"></script>
+<script src="palette.js?v=suckless-minimal-01"></script>
+<script src="theme.js?v=suckless-minimal-01"></script>
 </body>
 </html>
