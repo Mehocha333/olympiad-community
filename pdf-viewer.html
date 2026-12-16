@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#030914">
-  <script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(_){document.documentElement.dataset.theme="dark"}</script>
+  <meta name="theme-color" content="#f4f4f0">
+  <script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(_){document.documentElement.dataset.theme="light"}</script>
   <title>عارض أوراق المسابقات — الأولمبياد الرياضي</title>
-  <link rel="stylesheet" href="styles.css?v=glow-white-cursor-family-01">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Exo+2:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=suckless-minimal-02">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/olympiad-logo-hq.png?v=transparent-20261215">
   <style>
-    .pdf-viewer-page{margin:18px 0 38px}
+    :root{color-scheme:light dark}
+    .pdf-viewer-heading{background:transparent!important;border-color:#888}
+    .pdf-viewer-actions a{font-family:ui-monospace,monospace;letter-spacing:0}
+    .pdf-frame-wrap{border-color:#888!important;box-shadow:none!important}
+.pdf-viewer-page{margin:18px 0 38px}
     .pdf-viewer-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;border:1px solid #506a84;border-bottom:0;background:linear-gradient(110deg,#1b3450,#0b1b2e)}
     .pdf-viewer-title-wrap{min-width:0}
     .pdf-viewer-kicker{display:block;color:#8eb6cf;font:9px/1.5 Arial,sans-serif;letter-spacing:.16em;direction:ltr;text-align:right}
@@ -31,11 +32,7 @@
       .pdf-viewer-title{font-size:16px}
     }
   
-    /* command console treatment for embedded PDF viewer */
-    .pdf-viewer-heading{background:linear-gradient(110deg,rgba(9,32,54,.95),rgba(3,14,27,.98)),url("assets/bg-fog-road.webp") center/cover no-repeat!important}
-    .pdf-viewer-actions a{font-family:"Orbitron","Rajdhani","Amiri",sans-serif;letter-spacing:.04em}
-    .pdf-frame-wrap{border-color:rgba(84,205,239,.48)!important}
-  </style>
+</style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
 </head>
 <body>
@@ -130,13 +127,9 @@
   });
 })();
 </script>
-<script src="theme.js?v=theme-switch-01"></script>
-<script src="console-ui.js?v=command-console-01"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
-<script defer src="math-background.js?v=olympiad-math-04"></script>
+<script src="theme.js?v=theme-switch-01"></script>
 <script src="audio.js?v=layout-edges-fix-01"></script>
-<script src="cursor-effects.js?v=controlled-cursor-effects-01"></script>
-<script src="scroll-ruler.js?v=ruler-scroll-02"></script>
 </body>
 </html>

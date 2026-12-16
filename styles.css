@@ -1389,7 +1389,7 @@ input[type="text"],input[type="search"],input[type="email"],input[type="url"],in
 /* 3D mouse-tilt cards (tilt-effect.js) */
 .tilt-glare{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s ease;background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),rgba(105,196,228,.18),transparent 62%)}
 
-.portal-card,
+ .portal-card,
 .lesson-card,
 .network-card,
 .paper-section{
