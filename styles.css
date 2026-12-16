@@ -1169,30 +1169,41 @@ html[data-theme="light"] :where(a,button,summary,input,select):focus-visible {
 }
 
 
-/* Transparent logo with sequential, shape-aligned brush reveal */
+/* Transparent logo with a clean single-image hover reveal */
 .brand.brand-image{
-  width:104px;height:68px;padding:0;display:block;position:relative;overflow:visible;
-  background:transparent!important;border:0!important;box-shadow:none!important;clip-path:none!important;
+  width:104px;
+  height:68px;
+  padding:0;
+  display:block;
+  position:relative;
+  overflow:visible;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  clip-path:none!important;
 }
-.brand.brand-image .brand-static-logo,
-.brand.brand-image .brand-draw-logo{
-  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;
+.brand.brand-image img{
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:1;
+  clip-path:inset(0 0 0 0);
 }
-.brand.brand-image .brand-static-logo{opacity:1;transition:opacity .12s ease}
-.brand.brand-image .brand-draw-logo{opacity:0;overflow:visible;pointer-events:none;transition:opacity .12s ease}
-.brand:hover .brand-static-logo,.brand:focus-visible .brand-static-logo{opacity:0}
-.brand:hover .brand-draw-logo,.brand:focus-visible .brand-draw-logo{opacity:1}
-.brand-draw-logo .draw-pen{stroke-dasharray:1;stroke-dashoffset:1}
-.brand:hover .draw-red,.brand:focus-visible .draw-red{animation:logo-brush-draw .72s cubic-bezier(.2,.7,.25,1) 0s both}
-.brand:hover .draw-blue-outer,.brand:focus-visible .draw-blue-outer{animation:logo-brush-draw .48s cubic-bezier(.2,.7,.25,1) .58s both}
-.brand:hover .draw-yellow,.brand:focus-visible .draw-yellow{animation:logo-brush-draw .62s cubic-bezier(.2,.7,.25,1) .72s both}
-.brand:hover .draw-blue-inner,.brand:focus-visible .draw-blue-inner{animation:logo-brush-draw .28s ease-out 1.25s both}
-.brand-draw-logo .star-piece{opacity:0;transform:scale(.65) rotate(-12deg);transform-box:fill-box;transform-origin:center}
-.brand:hover .star-piece,.brand:focus-visible .star-piece{animation:logo-star-pop .34s cubic-bezier(.18,.9,.25,1.25) 1.48s both}
-@keyframes logo-brush-draw{to{stroke-dashoffset:0}}
-@keyframes logo-star-pop{to{opacity:1;transform:scale(1) rotate(0)}}
-@media(max-width:760px){.brand.brand-image{width:78px;height:54px}}
+.brand.brand-image:hover img,
+.brand.brand-image:focus-visible img{
+  animation:olympiad-logo-reveal .95s cubic-bezier(.18,.72,.25,1) both;
+}
+@keyframes olympiad-logo-reveal{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0 0 0)}
+}
+@media(max-width:760px){
+  .brand.brand-image{width:78px;height:54px}
+}
 @media(prefers-reduced-motion:reduce){
-  .brand.brand-image .brand-draw-logo{display:none!important}
-  .brand.brand-image .brand-static-logo{opacity:1!important;transition:none!important}
+  .brand.brand-image:hover img,
+  .brand.brand-image:focus-visible img{animation:none}
 }
