@@ -315,3 +315,85 @@
 
   attemptAutomaticPlayback();
 })();
+
+(() => {
+  // 1. Add animated HUD corner ticks to main console frames
+  const hudTargets = document.querySelectorAll(".site-header, .hero, .page-intro, .network-section");
+  hudTargets.forEach((el) => {
+    if (el.querySelector(".hud-corner")) return;
+    ["hud-tl", "hud-tr", "hud-bl", "hud-br"].forEach((pos) => {
+      const tick = document.createElement("span");
+      tick.className = `hud-corner ${pos}`;
+      tick.setAttribute("aria-hidden", "true");
+      el.appendChild(tick);
+    });
+  });
+
+  // 2. 2Advanced-style subtle UI hover/click micro-chirps (syncs with .audio-toggle.is-on)
+  let sfxCtx = null;
+  let lastHoverEl = null;
+
+  function isAudioEnabled() {
+    const toggle = document.querySelector(".audio-toggle");
+    return toggle ? toggle.classList.contains("is-on") : true;
+  }
+
+  function playUiSfx(type) {
+    if (!isAudioEnabled()) return;
+    try {
+      if (!sfxCtx) {
+        sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+
+      const now = sfxCtx.currentTime;
+      const osc = sfxCtx.createOscillator();
+      const gain = sfxCtx.createGain();
+
+      if (type === "hover") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1750, now);
+        osc.frequency.exponentialRampToValueAtTime(2350, now + 0.022);
+        gain.gain.setValueAtTime(0.022, now);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.028);
+        osc.connect(gain);
+        gain.connect(sfxCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.03);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(1480, now + 0.045);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.055);
+        osc.connect(gain);
+        gain.connect(sfxCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+    } catch {
+      // Ignore browser autoplay blocks before user interaction
+    }
+  }
+
+  const interactiveSelector =
+    ".nav a, .action-button, .network-link, .portal-card, .paper-file-actions a, .paper-section summary";
+
+  document.addEventListener("pointerover", (e) => {
+    const target = e.target.closest(interactiveSelector);
+    if (!target || target === lastHoverEl) return;
+    lastHoverEl = target;
+    playUiSfx("hover");
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    if (lastHoverEl && !lastHoverEl.contains(e.relatedTarget)) {
+      lastHoverEl = null;
+    }
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(interactiveSelector);
+    if (target) playUiSfx("click");
+  });
+})();
