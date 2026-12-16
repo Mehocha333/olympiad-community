@@ -1349,3 +1349,98 @@ html[data-theme="light"] .pdf-frame-wrap{background:#e1e6e3}
   .orbit-one,.orbit-two{animation:none}
   .hero,.portal-card,.lesson-card,.network-card,.paper-section{transition:none}
 }
+
+
+/* Final refinements: keep this theme image-free and consistent with the reset design */
+body{
+  background:
+    radial-gradient(900px 500px at 86% -12%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 65%),
+    radial-gradient(700px 430px at 5% 90%,rgba(143,179,217,.045),transparent 66%),
+    var(--bg);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 30%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 55%),
+    linear-gradient(125deg,#121b2a 0%,#0b111d 58%,#101827 100%);
+}
+.portal-card,.lesson-card,.network-card,.paper-section{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--surface-2) 48%,var(--bg-2)),var(--bg-2) 82%);
+}
+.network-section{
+  background:
+    radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 58%),
+    linear-gradient(150deg,var(--bg-2),var(--bg));
+}
+.page-intro{
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 62%),
+    linear-gradient(105deg,var(--bg-2),var(--surface));
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(900px 500px at 86% -12%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 65%),
+    radial-gradient(700px 430px at 5% 90%,rgba(143,179,217,.07),transparent 66%),
+    var(--bg);
+}
+html[data-theme="light"] .hero{
+  background:
+    radial-gradient(ellipse at 78% 30%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 55%),
+    linear-gradient(125deg,#f8f7f1,#eeeee7 58%,#e8eceb);
+}
+html[data-theme="light"] .portal-card,
+html[data-theme="light"] .lesson-card,
+html[data-theme="light"] .network-card,
+html[data-theme="light"] .paper-section{
+  background:linear-gradient(145deg,#fbfaf4,#eceee8 82%);
+}
+html[data-theme="light"] .network-section{
+  background:
+    radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 58%),
+    linear-gradient(150deg,#f4f4ed,#e9ede8);
+}
+html[data-theme="light"] .page-intro{
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 62%),
+    linear-gradient(105deg,#f8f8f2,#ecefe9);
+}
+
+/* These components are sections in the markup, not generic content sections. */
+.lesson-grid,.paper-tools,.papers-library{padding-block:0}
+.paper-tools{margin-top:1.3rem}
+.papers-library{margin-top:.5rem}
+.site-footer{padding-block:1.2rem 2rem}
+
+/* The PDF page has legacy inline !important declarations; normalize them here. */
+html[data-theme] .pdf-viewer-heading{
+  border-color:var(--line-strong)!important;
+  background:linear-gradient(110deg,var(--bg-2),var(--surface))!important;
+}
+html[data-theme] .pdf-frame-wrap{
+  border-color:var(--line-strong)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.12)!important;
+}
+html[data-theme] .pdf-viewer-actions a{
+  border-color:var(--line-strong);
+  background:var(--surface);
+  color:var(--ink-dim);
+}
+
+/* Keep each palette distinct in light mode as well. */
+html[data-theme="light"][data-palette="arctic"]{
+  --gold:#237c9a;--gold-bright:#125f7a;--gold-dim:rgba(35,124,154,.11);--stamp-blue:#557d91;
+}
+html[data-theme="light"][data-palette="emerald"]{
+  --gold:#18815b;--gold-bright:#116444;--gold-dim:rgba(24,129,91,.11);--stamp-blue:#4d806b;
+}
+html[data-theme="light"][data-palette="violet"]{
+  --gold:#7655b8;--gold-bright:#5c3c9b;--gold-dim:rgba(118,85,184,.11);--stamp-blue:#766596;
+}
+html[data-theme="light"][data-palette="rose"]{
+  --gold:#b34c78;--gold-bright:#92395f;--gold-dim:rgba(179,76,120,.11);--stamp-blue:#946078;
+}
+html[data-theme="light"][data-palette="amber"]{
+  --gold:#976313;--gold-bright:#79500d;--gold-dim:rgba(151,99,19,.11);--stamp-blue:#8d744c;
+}
+html[data-theme="light"][data-palette="mono"]{
+  --gold:#596c7c;--gold-bright:#405565;--gold-dim:rgba(89,108,124,.11);--stamp-blue:#667988;
+}
