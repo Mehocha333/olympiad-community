@@ -1,4 +1,4 @@
-const maxTilt = 2; // Maximum tilt angle in degrees
+const maxTilt = 1; // Maximum tilt angle in degrees
 
   document.addEventListener('mousemove', (e) => {
     // Calculate mouse position from -1 to 1 relative to screen center
