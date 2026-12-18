@@ -70,6 +70,14 @@ const params=new URLSearchParams(location.search),path=params.get("file")||"",pa
 const valid=(path.startsWith("papers/")||path.startsWith("books/"))&&path.toLowerCase().endsWith(".pdf")&&parts.every(p=>p&&p!=="."&&p!=="..");
 const title=document.getElementById("pdf-title"),frame=document.getElementById("pdf-frame"),fallback=document.getElementById("pdf-fallback"),open=document.getElementById("pdf-open-new"),download=document.getElementById("pdf-download");
 if(!valid){title.textContent="ملف غير صالح";frame.hidden=true;fallback.hidden=false;open.hidden=true;download.hidden=true;return;}
+if(path.startsWith("books/")){
+  const back=document.getElementById("pdf-back-link");
+  back.href="books.html";back.textContent="العودة إلى الكتب";
+  document.querySelectorAll('.top-links a[href="papers.html"]').forEach(link=>link.removeAttribute("aria-current"));
+  document.querySelectorAll('.top-links a[href="books.html"]').forEach(link=>link.setAttribute("aria-current","page"));
+  const kicker=document.querySelector(".pdf-viewer-kicker");
+  if(kicker)kicker.textContent="معاينة كتاب PDF";
+}
 const encoded=parts.map(encodeURIComponent).join("/"),url=new URL("./"+encoded,location.href).href;
 let name=parts[parts.length-1].replace(/\.pdf$/i,"").replace(/[_-]+/g," ");
 let m=name.match(/^aime(\d{4})\s+([12])$/i);if(m)name="AIME · "+m[1]+" · Part "+(m[2]==="1"?"I":"II");
