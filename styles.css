@@ -367,3 +367,5 @@ body{
 .paper-file-actions a[href*="raw"]:before{content:"↓"}
 .site-footer a:before{content:"▤";margin-inline-end:6px;color:var(--accent-bright)}
 @media(max-width:760px){.top-links a{gap:5px}.nav-icon{width:15px;flex-basis:15px}}
+
+.books-library{max-width:980px}

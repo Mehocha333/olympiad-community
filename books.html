@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<script>try{const t=localStorage.getItem("olympiad-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";const p=localStorage.getItem("olympiad-palette");if(["arctic","emerald","violet","rose","amber","mono"].includes(p))document.documentElement.dataset.palette=p;const f=localStorage.getItem("olympiad-font");if(["reem-kufi","vazirmatn","amiri"].includes(f))document.documentElement.dataset.font=f;const s=localStorage.getItem("olympiad-font-size");if(s&&Number(s)>=13&&Number(s)<=22)document.documentElement.style.setProperty("--site-font-size",Number(s)+"px");}catch(_){document.documentElement.dataset.theme="dark"}</script>
+<title>الكتب — الأولمبياد الرياضي</title>
+<link rel="stylesheet" href="styles.css?v=books-library-01">
+<link rel="icon" type="image/png" href="assets/olympiad-logo-hq.png">
+</head>
+<body>
+<div class="site-shell">
+<header class="site-header">
+<a class="brand" href="index.html">
+<img src="assets/olympiad-logo-hq.png" alt="">
+<span><strong>الأولمبياد الرياضي</strong><small>مركز موارد الأولمبياد الرياضي</small></span>
+</a>
+<p class="tagline">موارد عربية لمسابقات الرياضيات</p>
+</header>
+<nav class="top-nav" aria-label="التنقل الرئيسي">
+<div class="top-links">
+<a href="index.html" ><span class="nav-icon" aria-hidden="true">⌂</span><span>الرئيسية</span></a>
+<a href="lessons.html" ><span class="nav-icon" aria-hidden="true">∑</span><span>الدروس</span></a>
+<a href="papers.html"><span class="nav-icon" aria-hidden="true">▤</span><span>أوراق تدريبية</span></a>
+<a href="books.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▣</span><span>الكتب</span></a>
+<a href="index.html#community"><span class="nav-icon" aria-hidden="true">◉</span><span>المجتمع</span></a>
+</div>
+<div class="nav-tools" aria-label="إعدادات المظهر"></div>
+</nav>
+<div class="page-layout">
+<aside class="side-nav" aria-label="روابط سريعة">
+<h2>الأقسام</h2>
+<a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>الرئيسية</span></a>
+<a href="lessons.html"><span class="nav-icon" aria-hidden="true">∑</span><span>فروع الرياضيات</span></a>
+<a href="papers.html"><span class="nav-icon" aria-hidden="true">▤</span><span>مكتبة الأوراق</span></a>
+<a href="books.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▣</span><span>مكتبة الكتب</span></a>
+<hr>
+<h2>اختصارات</h2>
+<a href="papers.html#paper-search"><span class="nav-icon" aria-hidden="true">⌕</span><span>البحث عن ورقة</span></a>
+<a href="papers.html#papers-library"><span class="nav-icon" aria-hidden="true">▦</span><span>جميع المسابقات</span></a>
+<a href="books.html#books-library"><span class="nav-icon" aria-hidden="true">▦</span><span>جميع الكتب</span></a>
+<a href="index.html#community"><span class="nav-icon" aria-hidden="true">◉</span><span>مجتمع الأولمبياد</span></a>
+</aside>
+<main class="content ">
+<h1>مكتبة الكتب</h1>
+<p class="intro"><strong id="book-count">—</strong> كتاب PDF في المكتبة. ابحث باسم الكتاب أو اسم المجلد.</p>
+<div class="paper-tools" aria-label="البحث في الكتب">
+<label><span>بحث</span><input id="book-search" type="search" placeholder="اسم الكتاب أو المؤلف أو المجلد…" aria-label="ابحث في الكتب"></label>
+</div>
+<p class="paper-results" id="book-results" aria-live="polite">جارٍ تحميل الكتب…</p>
+<section id="books-library" class="papers-library" aria-label="مكتبة الكتب"><p class="library-loading">جارٍ قراءة ملفات الكتب من المستودع…</p></section><script src="books.js?v=books-library-01"></script>
+</main>
+</div>
+<footer class="site-footer">
+<span>الأولمبياد الرياضي · Mathematics Archive</span>
+<a href="papers.html">مكتبة أوراق المسابقات</a>
+</footer>
+</div>
+<script src="palette.js?v=retro-size-slider-01"></script>
+<script src="theme.js?v=suckless-minimal-01"></script>
+</body>
+</html>
